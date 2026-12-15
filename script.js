@@ -1,568 +1,398 @@
-// DOM Content Loaded
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // Dark/Light Mode Toggle
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = themeToggle.querySelector('i');
-    
-    // Check for saved theme preference
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    updateThemeIcon(savedTheme);
-    
-    themeToggle.addEventListener('click', function() {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        
-        // Add sparkle effect for dark mode
-        if (newTheme === 'dark') {
-            document.body.style.transform = 'scale(1.02)';
-            setTimeout(() => {
-                document.body.style.transform = 'scale(1)';
-            }, 200);
-            
-            // Add temporary glow effect
-            document.documentElement.style.boxShadow = '0 0 50px rgba(6, 182, 212, 0.3)';
-            setTimeout(() => {
-                document.documentElement.style.boxShadow = 'none';
-            }, 500);
-        }
-        
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        updateThemeIcon(newTheme);
-    });
-    
-    function updateThemeIcon(theme) {
-        if (theme === 'dark') {
-            themeIcon.className = 'fas fa-sun';
-            themeToggle.title = 'Switch to Light Mode';
-        } else {
-            themeIcon.className = 'fas fa-moon';
-            themeToggle.title = 'Switch to Dark Mode';
-        }
-    }
-    
-    // Static background - no rotation needed
-    
-    // Mobile Navigation Toggle
-    const hamburger = document.querySelector('.hamburger');
-    const navMenu = document.querySelector('.nav-menu');
-    
-    hamburger.addEventListener('click', function() {
-        hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
-    });
-    
-    // Close mobile menu when clicking on nav links
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', function() {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
-        });
-    });
-    
-    // Navbar Scroll Effect
-    const navbar = document.querySelector('.navbar');
-    const topBar = document.querySelector('.top-bar');
-    
-    window.addEventListener('scroll', function() {
-        // Enhance both bars on scroll
-        if (window.scrollY > 100) {
-            navbar.classList.add('scrolled');
-            topBar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-            topBar.classList.remove('scrolled');
-        }
-    });
-    
-    // Smooth Scrolling for Navigation Links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            
-            const targetId = this.getAttribute('href').substring(1);
-            const targetSection = document.getElementById(targetId);
-            
-            if (targetSection) {
-                const offsetTop = targetSection.offsetTop - 120; // Account for both bars (53px + 15px padding + extra space)
-                
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-    
-    // Active Navigation Link Update
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-link');
-    
-    function updateActiveNavLink() {
-        let current = '';
-        
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            
-            if (window.pageYOffset >= (sectionTop - 150)) {
-                current = section.getAttribute('id');
-            }
-        });
-        
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === '#' + current) {
-                link.classList.add('active');
-            }
-        });
-    }
-    
-    window.addEventListener('scroll', updateActiveNavLink);
-    
-    // Contact Form Handling
-    const contactForm = document.getElementById('contactForm');
-    
-    contactForm.addEventListener('submit', function(e) {
-        e.preventDefault(); // Always prevent default to handle with JavaScript
-        
-        // Get form data
-        const formData = new FormData(contactForm);
-        const formObject = {};
-        
-        formData.forEach((value, key) => {
-            formObject[key] = value;
-        });
-        
-        // Basic form validation
-        if (!validateForm(formObject)) {
-            return false;
-        }
-        
-        // Show sending notification
-        showNotification('Sending your message...', 'info');
-        console.log('Form submission:', formObject);
-        
-        // Submit to Web3Forms using fetch
-        fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            body: formData
-        })
-        .then(response => response.json())
-        .then(data => {
-            console.log('Web3Forms response:', data);
-            if (data.success) {
-                // Success! Redirect to custom success page
-                showNotification('Message sent successfully! Redirecting...', 'success');
-                setTimeout(() => {
-                    window.location.href = 'success.html';
-                }, 1500);
-            } else {
-                // Error handling
-                showNotification('Error sending message. Please try again.', 'error');
-                console.error('Web3Forms error:', data);
-            }
-        })
-        .catch(error => {
-            console.error('Network error:', error);
-            showNotification('Network error. Please check your connection and try again.', 'error');
-        });
-    });
-    
-    function validateForm(data) {
-        const requiredFields = ['firstName', 'lastName', 'email', 'phone', 'service'];
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        const phoneRegex = /^[\+]?[0-9][\d\s\-\(\)]{8,}$/;
-        
-        for (let field of requiredFields) {
-            if (!data[field] || data[field].trim() === '') {
-                showNotification(`Please fill in the ${field.replace(/([A-Z])/g, ' $1').toLowerCase()} field.`, 'error');
-                return false;
-            }
-        }
-        
-        if (!emailRegex.test(data.email)) {
-            showNotification('Please enter a valid email address.', 'error');
-            return false;
-        }
-        
-        if (!phoneRegex.test(data.phone)) {
-            showNotification('Please enter a valid phone number.', 'error');
-            return false;
-        }
-        
-        return true;
-    }
-    
-    function showNotification(message, type) {
-        // Remove any existing notifications
-        const existingNotification = document.querySelector('.notification');
-        if (existingNotification) {
-            existingNotification.remove();
-        }
-        
-        // Create notification element
-        const notification = document.createElement('div');
-        notification.className = `notification ${type}`;
-        notification.innerHTML = `
-            <div class="notification-content">
-                <span class="notification-message">${message}</span>
-                <button class="notification-close">&times;</button>
-            </div>
-        `;
-        
-        // Add to page
-        document.body.appendChild(notification);
-        
-        // Add styles if not already present
-        if (!document.querySelector('#notification-styles')) {
-            const style = document.createElement('style');
-            style.id = 'notification-styles';
-            style.textContent = `
-                .notification {
-                    position: fixed;
-                    top: 120px;
-                    right: 20px;
-                    background: white;
-                    border-radius: 10px;
-                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-                    z-index: 10000;
-                    padding: 15px 20px;
-                    min-width: 300px;
-                    max-width: 400px;
-                    transform: translateX(450px);
-                    transition: all 0.3s ease;
-                }
-                
-                .notification.success {
-                    border-left: 4px solid #10b981;
-                }
-                
-                .notification.error {
-                    border-left: 4px solid #ef4444;
-                }
-                
-                .notification.show {
-                    transform: translateX(0);
-                }
-                
-                .notification-content {
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: flex-start;
-                    gap: 15px;
-                }
-                
-                .notification-message {
-                    color: #374151;
-                    line-height: 1.5;
-                }
-                
-                .notification-close {
-                    background: none;
-                    border: none;
-                    font-size: 20px;
-                    color: #9ca3af;
-                    cursor: pointer;
-                    padding: 0;
-                    width: 20px;
-                    height: 20px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                }
-                
-                .notification-close:hover {
-                    color: #374151;
-                }
-                
-                @media (max-width: 480px) {
-                    .notification {
-                        right: 10px;
-                        left: 10px;
-                        min-width: auto;
-                        max-width: none;
-                        transform: translateY(-100px);
-                    }
-                    
-                    .notification.show {
-                        transform: translateY(0);
-                    }
-                }
-            `;
-            document.head.appendChild(style);
-        }
-        
-        // Show notification
-        setTimeout(() => {
-            notification.classList.add('show');
-        }, 100);
-        
-        // Auto hide after 5 seconds
-        setTimeout(() => {
-            hideNotification(notification);
-        }, 5000);
-        
-        // Close button functionality
-        notification.querySelector('.notification-close').addEventListener('click', () => {
-            hideNotification(notification);
-        });
-    }
-    
-    function hideNotification(notification) {
-        notification.classList.remove('show');
-        setTimeout(() => {
-            if (notification.parentNode) {
-                notification.parentNode.removeChild(notification);
-            }
-        }, 300);
-    }
-    
-    // Service Card Hover Effects
-    const serviceCards = document.querySelectorAll('.service-card');
-    
-    serviceCards.forEach(card => {
-        card.addEventListener('mouseenter', function() {
-            // Add some extra animation or effects if needed
-            this.style.transform = 'translateY(-10px) scale(1.02)';
-        });
-        
-        card.addEventListener('mouseleave', function() {
-            this.style.transform = 'translateY(0) scale(1)';
-        });
-    });
-    
-    // Intersection Observer for Animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, observerOptions);
-    
-    // Observe elements for scroll animations
-    document.querySelectorAll('.service-card, .review-card, .about-text, .about-images').forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'all 0.4s ease';
-        observer.observe(el);
-    });
-    
-    // Lazy Loading for Images
-    const images = document.querySelectorAll('img[src]');
-    const imageObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                img.classList.add('loaded');
-                imageObserver.unobserve(img);
-            }
-        });
-    });
-    
-    images.forEach(img => imageObserver.observe(img));
-    
-    // Contact Info Click Handlers
-    document.querySelectorAll('a[href^="tel:"], a[href^="mailto:"], a[href^="https://wa.me/"]').forEach(link => {
-        link.addEventListener('click', function(e) {
-            // Allow default behavior but add analytics tracking if needed
-            console.log('Contact method used:', this.href);
-        });
-    });
-    
-    // Smooth reveal animation for hero content
-    setTimeout(() => {
-        document.querySelector('.hero-content').style.opacity = '1';
-        document.querySelector('.hero-content').style.transform = 'translateY(0)';
-    }, 500);
-    
-    // Initialize hero content styling
-    const heroContent = document.querySelector('.hero-content');
-    if (heroContent) {
-        heroContent.style.opacity = '0';
-        heroContent.style.transform = 'translateY(50px)';
-        heroContent.style.transition = 'all 0.6s ease';
-    }
-    
-    // No preloading needed for static background
-    
-});
+/* ==========================================================================
+   Auz Finance — Shared Scripts, Calculators, Two-Stage Enquiry & Analytics
+   ========================================================================== */
 
-// Utility Functions
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
-    };
-}
+(function () {
+    'use strict';
 
-// Smooth scroll polyfill for older browsers
-if (!('scrollBehavior' in document.documentElement.style)) {
-    const smoothScrollPolyfill = () => {
-        const links = document.querySelectorAll('a[href^="#"]');
-        
-        links.forEach(link => {
-            link.addEventListener('click', function(e) {
+    function trackEvent(name, params) {
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', name, params || {});
+        }
+    }
+
+    function formatAUD(value) {
+        if (!isFinite(value)) return '$0';
+        return new Intl.NumberFormat('en-AU', {
+            style: 'currency',
+            currency: 'AUD',
+            maximumFractionDigits: 0
+        }).format(Math.round(value));
+    }
+
+    function calcPeriodicPayment(principal, annualRatePct, years, periodsPerYear, residual) {
+        const P = Number(principal) || 0;
+        const R = Number(residual) || 0;
+        const n = Math.max(1, Math.round((Number(years) || 1) * periodsPerYear));
+        const r = (Number(annualRatePct) || 0) / 100 / periodsPerYear;
+        if (P <= 0) return 0;
+        if (r === 0) return Math.max(0, (P - R) / n);
+        const pvResidual = R / Math.pow(1 + r, n);
+        const netPrincipal = Math.max(0, P - pvResidual);
+        return (netPrincipal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    }
+
+    /* ----------------------------------------------------------------------
+       Mobile Navigation
+       ---------------------------------------------------------------------- */
+    function initMobileNav() {
+        const btn = document.getElementById('mobileMenuBtn');
+        const nav = document.getElementById('mainNav');
+        if (!btn || !nav) return;
+        btn.addEventListener('click', function () {
+            const isOpen = nav.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+    }
+
+    /* ----------------------------------------------------------------------
+       Two-Stage Enquiry Form (Web3Forms)
+       ---------------------------------------------------------------------- */
+    function initEnquiryForms() {
+        const forms = document.querySelectorAll('.auz-enquiry-form');
+        forms.forEach(function (form) {
+            const stage1 = form.querySelector('[data-stage="1"]');
+            const stage2 = form.querySelector('[data-stage="2"]');
+            const pill1 = form.querySelector('[data-pill="1"]');
+            const pill2 = form.querySelector('[data-pill="2"]');
+            const nextBtn = form.querySelector('[data-next-stage]');
+            const backBtn = form.querySelector('[data-prev-stage]');
+            const statusEl = form.querySelector('.form-status');
+            const sourceInput = form.querySelector('input[name="source_page"]');
+
+            if (sourceInput) {
+                sourceInput.value = window.location.pathname || '/';
+            }
+
+            function goToStage(num) {
+                if (!stage1 || !stage2) return;
+                if (num === 2) {
+                    const reqs = stage1.querySelectorAll('[required]');
+                    for (let i = 0; i < reqs.length; i++) {
+                        if (!reqs[i].checkValidity()) {
+                            reqs[i].reportValidity();
+                            return;
+                        }
+                    }
+                    stage1.classList.remove('active');
+                    stage2.classList.add('active');
+                    if (pill1) pill1.classList.remove('active');
+                    if (pill2) pill2.classList.add('active');
+                    trackEvent('enquiry_start', { page_path: window.location.pathname });
+                } else {
+                    stage2.classList.remove('active');
+                    stage1.classList.add('active');
+                    if (pill2) pill2.classList.remove('active');
+                    if (pill1) pill1.classList.add('active');
+                }
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', function () { goToStage(2); });
+            }
+            if (backBtn) {
+                backBtn.addEventListener('click', function () { goToStage(1); });
+            }
+
+            form.addEventListener('submit', async function (e) {
                 e.preventDefault();
-                
-                const targetId = this.getAttribute('href').substring(1);
-                const targetSection = document.getElementById(targetId);
-                
-                if (targetSection) {
-                    const offsetTop = targetSection.offsetTop - 120; // Account for both bars
-                    
-                    window.scrollTo({
-                        top: offsetTop,
-                        behavior: 'smooth'
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    return;
+                }
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const origText = submitBtn ? submitBtn.textContent : 'Submit';
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Sending...';
+                }
+                if (statusEl) {
+                    statusEl.textContent = '';
+                    statusEl.style.color = '';
+                }
+
+                try {
+                    const formData = new FormData(form);
+                    const res = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        body: formData
                     });
+                    const data = await res.json();
+                    if (data.success) {
+                        trackEvent('enquiry_submit', {
+                            page_path: window.location.pathname,
+                            category: formData.get('service') || 'general'
+                        });
+                        window.location.href = '/success.html';
+                    } else {
+                        throw new Error(data.message || 'Submission failed');
+                    }
+                } catch (err) {
+                    if (statusEl) {
+                        statusEl.textContent = 'We could not send your enquiry right now. Please call +61 425 856 164 or email manpreet@auzfinance.com.';
+                        statusEl.style.color = '#b91c1c';
+                    }
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = origText;
+                    }
                 }
             });
         });
-    };
-    
-    smoothScrollPolyfill();
-}
+    }
 
-// Calculator Tab Functionality
-document.addEventListener('DOMContentLoaded', function() {
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const calcPanels = document.querySelectorAll('.calc-panel');
-    
-    tabBtns.forEach(btn => {
-        btn.addEventListener('click', function() {
-            const targetTab = this.dataset.tab;
-            
-            // Remove active class from all tabs and panels
-            tabBtns.forEach(b => b.classList.remove('active'));
-            calcPanels.forEach(p => p.classList.remove('active'));
-            
-            // Add active class to clicked tab and corresponding panel
-            this.classList.add('active');
-            document.getElementById(targetTab).classList.add('active');
+    /* ----------------------------------------------------------------------
+       Calculator 1: Borrowing Power
+       ---------------------------------------------------------------------- */
+    function initBorrowingPowerCalc() {
+        const root = document.getElementById('calc-borrowing-power');
+        if (!root) return;
+
+        let started = false;
+        const fields = ['bpIncome', 'bpOtherIncome', 'bpExpenses', 'bpDebts', 'bpDependants', 'bpRate', 'bpTerm'];
+        function update() {
+            const income = Number(document.getElementById('bpIncome').value) || 0;
+            const other = Number(document.getElementById('bpOtherIncome').value) || 0;
+            const expenses = Number(document.getElementById('bpExpenses').value) || 0;
+            const debts = Number(document.getElementById('bpDebts').value) || 0;
+            const dependants = Number(document.getElementById('bpDependants').value) || 0;
+            const rate = Number(document.getElementById('bpRate').value) || 6.25;
+            const term = Number(document.getElementById('bpTerm').value) || 30;
+
+            const netMonthlyIncome = (income + other) * 0.74 / 12;
+            const dependantAllowance = dependants * 450;
+            const surplusMonthly = Math.max(0, netMonthlyIncome - expenses - debts - dependantAllowance);
+
+            // Assessability buffer (+3.0% p.a. serviceability buffer)
+            const assessRate = (rate + 3.0) / 100 / 12;
+            const n = term * 12;
+            let maxLoan = 0;
+            if (surplusMonthly > 0 && assessRate > 0) {
+                maxLoan = surplusMonthly * (1 - Math.pow(1 + assessRate, -n)) / assessRate;
+            }
+            const conservative = maxLoan * 0.9;
+
+            document.getElementById('bpResultRange').textContent =
+                formatAUD(conservative) + ' – ' + formatAUD(maxLoan);
+            document.getElementById('bpSurplus').textContent = formatAUD(surplusMonthly) + '/mo';
+            document.getElementById('bpAssessRate').textContent = (rate + 3.0).toFixed(2) + '% p.a.';
+            document.getElementById('bpEstRepay').textContent =
+                formatAUD(calcPeriodicPayment(maxLoan, rate, term, 12, 0)) + '/mo';
+        }
+
+        fields.forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', function () {
+                    if (!started) {
+                        started = true;
+                        trackEvent('calculator_start', { calculator: 'borrowing_power' });
+                    }
+                    update();
+                });
+            }
         });
+        update();
+    }
+
+    /* ----------------------------------------------------------------------
+       Calculator 2: Home Loan Repayments
+       ---------------------------------------------------------------------- */
+    function initHomeLoanCalc() {
+        const root = document.getElementById('calc-home-loan');
+        if (!root) return;
+
+        let started = false;
+        const fields = ['hlAmount', 'hlRate', 'hlTerm', 'hlFreq'];
+        function update() {
+            const amount = Number(document.getElementById('hlAmount').value) || 0;
+            const rate = Number(document.getElementById('hlRate').value) || 0;
+            const term = Number(document.getElementById('hlTerm').value) || 30;
+            const freq = Number(document.getElementById('hlFreq').value) || 12;
+
+            const payment = calcPeriodicPayment(amount, rate, term, freq, 0);
+            const totalPaid = payment * term * freq;
+            const totalInterest = Math.max(0, totalPaid - amount);
+            const label = freq === 52 ? '/wk' : freq === 26 ? '/fn' : '/mo';
+
+            document.getElementById('hlResult').textContent = formatAUD(payment) + label;
+            document.getElementById('hlTotalInterest').textContent = formatAUD(totalInterest);
+            document.getElementById('hlTotalPaid').textContent = formatAUD(totalPaid);
+            document.getElementById('hlAssumedRate').textContent = rate.toFixed(2) + '% p.a.';
+        }
+
+        fields.forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', function () {
+                    if (!started) {
+                        started = true;
+                        trackEvent('calculator_start', { calculator: 'home_loan_repayments' });
+                    }
+                    update();
+                });
+            }
+        });
+        update();
+    }
+
+    /* ----------------------------------------------------------------------
+       Calculator 3: Refinance Comparison
+       ---------------------------------------------------------------------- */
+    function initRefinanceCalc() {
+        const root = document.getElementById('calc-refinance');
+        if (!root) return;
+
+        let started = false;
+        const fields = ['rfBalance', 'rfCurrentRate', 'rfNewRate', 'rfTerm', 'rfSwitchCost'];
+        function update() {
+            const balance = Number(document.getElementById('rfBalance').value) || 0;
+            const curRate = Number(document.getElementById('rfCurrentRate').value) || 0;
+            const newRate = Number(document.getElementById('rfNewRate').value) || 0;
+            const term = Number(document.getElementById('rfTerm').value) || 25;
+            const switchCost = Number(document.getElementById('rfSwitchCost').value) || 0;
+
+            const curMonthly = calcPeriodicPayment(balance, curRate, term, 12, 0);
+            const newMonthly = calcPeriodicPayment(balance, newRate, term, 12, 0);
+            const monthlyDiff = curMonthly - newMonthly;
+            const threeYearNet = (monthlyDiff * 36) - switchCost;
+
+            document.getElementById('rfMonthlyDiff').textContent = formatAUD(monthlyDiff) + '/mo';
+            document.getElementById('rfCurMonthly').textContent = formatAUD(curMonthly) + '/mo';
+            document.getElementById('rfNewMonthly').textContent = formatAUD(newMonthly) + '/mo';
+            document.getElementById('rfThreeYear').textContent = formatAUD(threeYearNet);
+        }
+
+        fields.forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', function () {
+                    if (!started) {
+                        started = true;
+                        trackEvent('calculator_start', { calculator: 'refinance' });
+                    }
+                    update();
+                });
+            }
+        });
+        update();
+    }
+
+    /* ----------------------------------------------------------------------
+       Calculator 4: Car Loan
+       ---------------------------------------------------------------------- */
+    function initCarLoanCalc() {
+        const root = document.getElementById('calc-car-loan');
+        if (!root) return;
+
+        let started = false;
+        const fields = ['clPrice', 'clDeposit', 'clRate', 'clTerm', 'clFreq'];
+        function update() {
+            const price = Number(document.getElementById('clPrice').value) || 0;
+            const deposit = Number(document.getElementById('clDeposit').value) || 0;
+            const rate = Number(document.getElementById('clRate').value) || 0;
+            const term = Number(document.getElementById('clTerm').value) || 5;
+            const freq = Number(document.getElementById('clFreq').value) || 12;
+
+            const financed = Math.max(0, price - deposit);
+            const payment = calcPeriodicPayment(financed, rate, term, freq, 0);
+            const totalPaid = payment * term * freq;
+            const totalInterest = Math.max(0, totalPaid - financed);
+            const label = freq === 52 ? '/wk' : freq === 26 ? '/fn' : '/mo';
+
+            document.getElementById('clResult').textContent = formatAUD(payment) + label;
+            document.getElementById('clFinanced').textContent = formatAUD(financed);
+            document.getElementById('clInterest').textContent = formatAUD(totalInterest);
+            document.getElementById('clAssumedRate').textContent = rate.toFixed(2) + '% p.a.';
+        }
+
+        fields.forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', function () {
+                    if (!started) {
+                        started = true;
+                        trackEvent('calculator_start', { calculator: 'car_loan' });
+                    }
+                    update();
+                });
+            }
+        });
+        update();
+    }
+
+    /* ----------------------------------------------------------------------
+       Calculator 5: Truck & Equipment Finance
+       ---------------------------------------------------------------------- */
+    function initTruckEquipmentCalc() {
+        const root = document.getElementById('calc-truck-equipment');
+        if (!root) return;
+
+        let started = false;
+        const fields = ['tePrice', 'teDeposit', 'teBalloonPct', 'teRate', 'teTerm'];
+        function update() {
+            const price = Number(document.getElementById('tePrice').value) || 0;
+            const deposit = Number(document.getElementById('teDeposit').value) || 0;
+            const balloonPct = Number(document.getElementById('teBalloonPct').value) || 0;
+            const rate = Number(document.getElementById('teRate').value) || 0;
+            const term = Number(document.getElementById('teTerm').value) || 5;
+
+            const financed = Math.max(0, price - deposit);
+            const balloonAmt = financed * (balloonPct / 100);
+            const monthly = calcPeriodicPayment(financed, rate, term, 12, balloonAmt);
+
+            document.getElementById('teResult').textContent = formatAUD(monthly) + '/mo';
+            document.getElementById('teFinanced').textContent = formatAUD(financed);
+            document.getElementById('teBalloonAmt').textContent = formatAUD(balloonAmt);
+            document.getElementById('teAssumedRate').textContent = rate.toFixed(2) + '% p.a.';
+        }
+
+        fields.forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', function () {
+                    if (!started) {
+                        started = true;
+                        trackEvent('calculator_start', { calculator: 'truck_equipment' });
+                    }
+                    update();
+                });
+            }
+        });
+        update();
+    }
+
+    /* ----------------------------------------------------------------------
+       Articles Category Filter
+       ---------------------------------------------------------------------- */
+    function initArticleFilter() {
+        const buttons = document.querySelectorAll('[data-article-filter]');
+        const cards = document.querySelectorAll('[data-article-category]');
+        if (!buttons.length || !cards.length) return;
+
+        buttons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const filter = btn.getAttribute('data-article-filter');
+                buttons.forEach(function (b) { b.classList.remove('btn-primary'); b.classList.add('btn-outline'); });
+                btn.classList.remove('btn-outline');
+                btn.classList.add('btn-primary');
+
+                cards.forEach(function (card) {
+                    const cat = card.getAttribute('data-article-category');
+                    card.style.display = (filter === 'all' || cat === filter) ? 'flex' : 'none';
+                });
+            });
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        initMobileNav();
+        initEnquiryForms();
+        initBorrowingPowerCalc();
+        initHomeLoanCalc();
+        initRefinanceCalc();
+        initCarLoanCalc();
+        initTruckEquipmentCalc();
+        initArticleFilter();
     });
-});
-
-// Calculator Functions
-function calculateLoan(principal, rate, years) {
-    const monthlyRate = rate / 100 / 12;
-    const numPayments = years * 12;
-    
-    if (monthlyRate === 0) {
-        // Handle 0% interest rate case
-        const monthlyPayment = principal / numPayments;
-        return {
-            monthlyPayment: monthlyPayment,
-            totalInterest: 0,
-            totalAmount: principal
-        };
-    }
-    
-    const monthlyPayment = (principal * monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / 
-                          (Math.pow(1 + monthlyRate, numPayments) - 1);
-    
-    const totalAmount = monthlyPayment * numPayments;
-    const totalInterest = totalAmount - principal;
-    
-    return {
-        monthlyPayment: monthlyPayment,
-        totalInterest: totalInterest,
-        totalAmount: totalAmount
-    };
-}
-
-function formatCurrency(amount) {
-    return new Intl.NumberFormat('en-AU', {
-        style: 'currency',
-        currency: 'AUD',
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 0
-    }).format(Math.round(amount));
-}
-
-function calculateHomeLoan() {
-    const amount = parseFloat(document.getElementById('home-loan-amount').value);
-    const term = parseFloat(document.getElementById('home-loan-term').value);
-    const rate = parseFloat(document.getElementById('home-interest-rate').value);
-    
-    if (!amount || !term || !rate || amount <= 0 || term <= 0 || rate < 0) {
-        alert('Please fill in all fields with valid values');
-        return;
-    }
-    
-    const result = calculateLoan(amount, rate, term);
-    
-    document.getElementById('home-monthly-payment').textContent = formatCurrency(result.monthlyPayment);
-    document.getElementById('home-total-interest').textContent = formatCurrency(result.totalInterest);
-    document.getElementById('home-total-amount').textContent = formatCurrency(result.totalAmount);
-}
-
-function calculatePersonalLoan() {
-    const amount = parseFloat(document.getElementById('personal-loan-amount').value);
-    const term = parseFloat(document.getElementById('personal-loan-term').value);
-    const rate = parseFloat(document.getElementById('personal-interest-rate').value);
-    
-    if (!amount || !term || !rate || amount <= 0 || term <= 0 || rate < 0) {
-        alert('Please fill in all fields with valid values');
-        return;
-    }
-    
-    const result = calculateLoan(amount, rate, term);
-    
-    document.getElementById('personal-monthly-payment').textContent = formatCurrency(result.monthlyPayment);
-    document.getElementById('personal-total-interest').textContent = formatCurrency(result.totalInterest);
-    document.getElementById('personal-total-amount').textContent = formatCurrency(result.totalAmount);
-}
-
-function calculateCarLoan() {
-    const amount = parseFloat(document.getElementById('car-loan-amount').value);
-    const term = parseFloat(document.getElementById('car-loan-term').value);
-    const rate = parseFloat(document.getElementById('car-interest-rate').value);
-    
-    if (!amount || !term || !rate || amount <= 0 || term <= 0 || rate < 0) {
-        alert('Please fill in all fields with valid values');
-        return;
-    }
-    
-    const result = calculateLoan(amount, rate, term);
-    
-    document.getElementById('car-monthly-payment').textContent = formatCurrency(result.monthlyPayment);
-    document.getElementById('car-total-interest').textContent = formatCurrency(result.totalInterest);
-    document.getElementById('car-total-amount').textContent = formatCurrency(result.totalAmount);
-}
-
-function calculateRefinance() {
-    const balance = parseFloat(document.getElementById('refinance-balance').value);
-    const term = parseFloat(document.getElementById('refinance-term').value);
-    const newRate = parseFloat(document.getElementById('refinance-new-rate').value);
-    
-    if (!balance || !term || !newRate || balance <= 0 || term <= 0 || newRate < 0) {
-        alert('Please fill in all fields with valid values');
-        return;
-    }
-    
-    const result = calculateLoan(balance, newRate, term);
-    
-    // Calculate potential savings (assuming current rate is 1.5% higher)
-    const currentRate = newRate + 1.5;
-    const currentResult = calculateLoan(balance, currentRate, term);
-    const savings = currentResult.totalAmount - result.totalAmount;
-    
-    document.getElementById('refinance-monthly-payment').textContent = formatCurrency(result.monthlyPayment);
-    document.getElementById('refinance-total-interest').textContent = formatCurrency(result.totalInterest);
-    document.getElementById('refinance-savings').textContent = formatCurrency(Math.max(0, savings));
-}
+})();
