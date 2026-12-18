@@ -359,7 +359,7 @@ a:hover {
    ========================================================================== */
 
 .hero {
-    background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
+    background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
     color: var(--white);
     padding: 4.5rem 0;
 }
@@ -375,9 +375,9 @@ a:hover {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: rgba(201, 154, 46, 0.16);
-    border: 1px solid rgba(201, 154, 46, 0.4);
-    color: var(--gold-500);
+    background: rgba(251, 191, 36, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    color: var(--gold-400);
     padding: 0.35rem 0.85rem;
     border-radius: 999px;
     font-size: 0.82rem;
@@ -427,7 +427,7 @@ a:hover {
 }
 
 .page-hero {
-    background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
+    background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
     color: var(--white);
     padding: 3.5rem 0;
 }
