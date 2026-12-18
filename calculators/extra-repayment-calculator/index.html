@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extra Mortgage Repayment Calculator | See Interest &amp; Time Saved (Australia)</title>
+    <meta name="description" content="Calculate how much interest and time you can save on your Australian home loan with extra repayments, a one-off lump sum, or a delayed start.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://auzfinance.com/calculators/extra-repayment-calculator/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://auzfinance.com/calculators/extra-repayment-calculator/">
+    <meta property="og:title" content="Extra Mortgage Repayment Calculator | See Interest &amp; Time Saved (Australia)">
+    <meta property="og:description" content="Calculate how much interest and time you can save on your Australian home loan with extra repayments, a one-off lump sum, or a delayed start.">
+    <meta property="og:image" content="https://auzfinance.com/final-logo-normal.png">
+    <link rel="icon" href="/final-logo-normal.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles.css">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QE9RG0605S"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-QE9RG0605S');
+    </script>
+    <style>
+        .er-lead-cta {
+            margin-top: 1rem;
+            padding: 1rem 1.15rem;
+            background: var(--navy-50);
+            border: 1px solid var(--navy-100);
+            border-radius: var(--radius-md);
+            font-size: 0.92rem;
+            color: var(--slate-700);
+            line-height: 1.55;
+        }
+        .er-lead-cta a {
+            color: var(--navy-900);
+            font-weight: 600;
+            text-decoration: underline;
+        }
+        .er-lead-cta a:hover {
+            color: var(--gold-600);
+        }
+        .er-chart-card {
+            margin-top: 2rem;
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-md);
+        }
+        .er-chart-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .er-chart-header h3 {
+            margin: 0;
+            font-size: 1.15rem;
+            color: var(--navy-950);
+        }
+        .er-legend {
+            display: flex;
+            gap: 1.25rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--slate-700);
+        }
+        .er-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .er-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+        .er-dot-std { background: var(--navy-900); }
+        .er-dot-extra { background: var(--gold-500); }
+        .er-chart-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+        .er-chart-wrap svg {
+            width: 100%;
+            min-width: 520px;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container top-bar-inner">
+        <div class="top-bar-links">
+            <a href="https://www.google.com/maps?q=11+Stettler+Blvd+Mickleham+VIC+3064" target="_blank" rel="noopener">
+                <i class="fas fa-map-marker-alt"></i> 11 Stettler Blvd, Mickleham VIC 3064
+            </a>
+            <a href="mailto:manpreet@auzfinance.com">
+                <i class="fas fa-envelope"></i> manpreet@auzfinance.com
+            </a>
+        </div>
+        <div class="top-bar-links">
+            <a href="tel:+61425856164"><i class="fas fa-phone"></i> +61 425 856 164</a>
+            <a href="https://wa.me/61425856164" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+    </div>
+</div>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="/" class="brand-logo" aria-label="Auz Finance Home">
+            <img src="/final-logo-normal.png" alt="Auz Finance Logo">
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+        <nav class="main-nav" id="mainNav">
+            <div class="nav-item"><a href="/" class="nav-link">Home</a></div>
+            <div class="nav-item">
+                <a href="/home-loans/" class="nav-link">Home Loans <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="/home-loans/">Home Loans Overview</a>
+                    <a href="/first-home-buyers/">First Home Buyers</a>
+                    <a href="/refinance-home-loans/">Refinance Home Loans</a>
+                    <a href="/investment-property-loans/">Investment Property Loans</a>
+                    <a href="/commercial-property-finance/">Commercial Property Finance</a>
+                </div>
+            </div>
+            <div class="nav-item">
+                <a href="/car-finance/" class="nav-link">Vehicle &amp; Equipment <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="/car-finance/">Car Finance</a>
+                    <a href="/truck-finance/">Truck Finance</a>
+                    <a href="/commercial-vehicle-finance/">Commercial Vehicle Finance</a>
+                    <a href="/equipment-finance/">Equipment Finance</a>
+                </div>
+            </div>
+            <div class="nav-item">
+                <a href="/business-finance/" class="nav-link">Business Finance <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="/business-finance/">Business Finance Overview</a>
+                    <a href="/working-capital-business-expansion/">Working Capital &amp; Expansion</a>
+                    <a href="/commercial-property-finance/">Commercial Property Finance</a>
+                </div>
+            </div>
+            <div class="nav-item">
+                <a href="/calculators/" class="nav-link">Calculators <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="/calculators/">All Calculators</a>
+                    <a href="/calculators/borrowing-power/">Borrowing Power Calculator</a>
+                    <a href="/calculators/home-loan-repayments/">Home Loan Repayment Calculator</a>
+                    <a href="/calculators/extra-repayment-calculator/">Extra Mortgage Repayment Calculator</a>
+                    <a href="/calculators/stamp-duty/">Stamp Duty Calculator</a>
+                    <a href="/calculators/offset-account/">Offset Account Calculator</a>
+                    <a href="/calculators/refinance/">Refinance Savings Calculator</a>
+                    <a href="/calculators/car-loan/">Car Loan Calculator</a>
+                    <a href="/calculators/truck-equipment/">Truck &amp; Equipment Finance</a>
+                </div>
+            </div>
+            <div class="nav-item">
+                <a href="/about/" class="nav-link">About &amp; Resources <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="/about/">About Auz Finance</a>
+                    <a href="/guides/offset-vs-extra-repayments/">Offset vs. Extra Repayments Guide</a>
+                    <a href="/case-studies/">Case Studies</a>
+                    <a href="/articles/">Articles &amp; Guides</a>
+                    <a href="/resources/">Resources &amp; Checklists</a>
+                    <a href="/mortgage-broker-mickleham/">Mortgage Broker Mickleham</a>
+                </div>
+            </div>
+            <div class="nav-item"><a href="/contact/" class="nav-link">Contact</a></div>
+            <div class="nav-cta"><a href="/contact/" class="btn btn-gold btn-sm">Speak with a Broker</a></div>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb"><a href="/">Home</a> / <a href="/calculators/">Calculators</a> / <span>Extra Mortgage Repayment Calculator</span></div>
+            <h1>Home Loan Extra Repayment Calculator</h1>
+            <p>See how much interest and time you can shave off your Australian home loan with recurring extra repayments or a one-off lump sum.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="calc-shell" id="calc-extra-repayments">
+                <div class="calc-inputs">
+                    <div class="form-group">
+                        <label for="erBalance">Loan Balance (AUD)</label>
+                        <input class="form-control" type="number" id="erBalance" value="600000" min="0" step="5000">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="erRate">Interest Rate (% p.a.)</label>
+                            <input class="form-control" type="number" id="erRate" value="6.00" min="0" max="20" step="0.05">
+                        </div>
+                        <div class="form-group">
+                            <label for="erTerm">Remaining Loan Term (Years)</label>
+                            <input class="form-control" type="number" id="erTerm" value="30" min="1" max="35" step="1">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="erFreq">Repayment Frequency</label>
+                            <select class="form-control" id="erFreq">
+                                <option value="12">Monthly</option>
+                                <option value="26">Fortnightly</option>
+                                <option value="52">Weekly</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="erExtra">Recurring Extra Repayment ($)</label>
+                            <input class="form-control" type="number" id="erExtra" value="250" min="0" step="25">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="erLump">One-off Lump Sum ($)</label>
+                            <input class="form-control" type="number" id="erLump" value="0" min="0" step="1000">
+                        </div>
+                        <div class="form-group">
+                            <label for="erStartYears">Start Extra Repayments After (Years)</label>
+                            <input class="form-control" type="number" id="erStartYears" value="0" min="0" max="30" step="0.5">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calc-results">
+                    <div class="calc-primary-output">
+                        <span>Total Interest Saved</span>
+                        <strong id="erInterestSaved">$0</strong>
+                    </div>
+                    <div class="calc-breakdown">
+                        <div class="calc-stat"><span>Time Saved</span><strong id="erTimeSaved">0 yrs 0 mos</strong></div>
+                        <div class="calc-stat"><span>New Payoff Date</span><strong id="erPayoffDate">—</strong></div>
+                        <div class="calc-stat"><span>Standard Repayment</span><strong id="erStdRepay">$0</strong></div>
+                        <div class="calc-stat"><span>With Extra Repayment</span><strong id="erNewRepay">$0</strong></div>
+                    </div>
+                    <div class="er-lead-cta">
+                        Want to check if your current lender caps extra repayments—or whether an offset structure would save you more tax later?
+                        <a href="/contact/">Request a free loan structure check</a> or read our <a href="/guides/offset-vs-extra-repayments/">Offset vs. Extra Repayments Guide</a>.
+                    </div>
+                    <div class="calc-disclaimer">Estimates only. Assumes a constant interest rate and regular repayments. Actual savings depend on lender terms, redraw/offset rules, and rate changes.</div>
+                </div>
+            </div>
+
+            <div class="er-chart-card">
+                <div class="er-chart-header">
+                    <h3>Remaining Balance Comparison (Standard vs. With Extra Repayments)</h3>
+                    <div class="er-legend">
+                        <span class="er-legend-item"><span class="er-dot er-dot-std"></span> Standard</span>
+                        <span class="er-legend-item"><span class="er-dot er-dot-extra"></span> With Extra Repayments</span>
+                    </div>
+                </div>
+                <div class="er-chart-wrap" id="erChartWrap"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="/final-logo-white.png" alt="Auz Finance Logo">
+                <p>Auz Finance provides residential, commercial, vehicle, and equipment finance broking for clients across Melbourne's northern suburbs and Australia-wide.</p>
+                <p style="font-size:0.82rem; color:rgba(255,255,255,0.6);">ABN 21 673 054 316 | Credit Representative Number 556982 | Authorised under Australian Credit Licence 389328</p>
+            </div>
+            <div class="footer-col">
+                <h4>Loan Solutions</h4>
+                <ul>
+                    <li><a href="/home-loans/">Home Loans</a></li>
+                    <li><a href="/first-home-buyers/">First Home Buyers</a></li>
+                    <li><a href="/refinance-home-loans/">Refinance Home Loans</a></li>
+                    <li><a href="/investment-property-loans/">Investment Property</a></li>
+                    <li><a href="/car-finance/">Car Finance</a></li>
+                    <li><a href="/truck-finance/">Truck &amp; Equipment</a></li>
+                    <li><a href="/business-finance/">Business Finance</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Calculators</h4>
+                <ul>
+                    <li><a href="/calculators/borrowing-power/">Borrowing Power</a></li>
+                    <li><a href="/calculators/home-loan-repayments/">Home Loan Repayments</a></li>
+                    <li><a href="/calculators/extra-repayment-calculator/">Extra Repayments</a></li>
+                    <li><a href="/calculators/stamp-duty/">Stamp Duty</a></li>
+                    <li><a href="/calculators/offset-account/">Offset Account</a></li>
+                    <li><a href="/calculators/refinance/">Refinance Savings</a></li>
+                    <li><a href="/calculators/car-loan/">Car Loan Calculator</a></li>
+                    <li><a href="/calculators/truck-equipment/">Truck &amp; Equipment</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+61425856164">+61 425 856 164</a></li>
+                    <li><a href="mailto:manpreet@auzfinance.com">manpreet@auzfinance.com</a></li>
+                    <li><a href="/contact/">11 Stettler Blvd, Mickleham VIC 3064</a></li>
+                    <li><a href="/contact/#privacy">Privacy &amp; Consent</a></li>
+                    <li><a href="/contact/#complaints">Complaints &amp; Credit Info</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Auz Finance. All rights reserved.</span>
+            <span>General information only. Credit subject to lender assessment.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="/script.js"></script>
+<script>
+(function() {
+    const ids = ['erBalance', 'erRate', 'erTerm', 'erFreq', 'erExtra', 'erLump', 'erStartYears'];
+    const fmt = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+
+    function simulate(balance, annualRate, termYears, freq, extraPerPeriod, lumpSum, startYears) {
+        const totalPeriods = Math.max(1, Math.round(termYears * freq));
+        const r = (annualRate / 100) / freq;
+        const pmt = r === 0
+            ? balance / totalPeriods
+            : (balance * r) / (1 - Math.pow(1 + r, -totalPeriods));
+
+        const startPeriod = Math.max(0, Math.round(startYears * freq));
+
+        let stdBal = balance;
+        let stdInterest = 0;
+        let stdPeriods = 0;
+        const stdYearly = [balance];
+
+        for (let p = 1; p <= totalPeriods && stdBal > 0.01; p++) {
+            const interest = stdBal * r;
+            stdInterest += interest;
+            stdBal = Math.max(0, stdBal + interest - pmt);
+            stdPeriods = p;
+            if (p % freq === 0) stdYearly.push(stdBal);
+        }
+        if (stdPeriods % freq !== 0) stdYearly.push(0);
+
+        let extBal = balance;
+        let extInterest = 0;
+        let extPeriods = 0;
+        const extYearly = [balance];
+        let lumpApplied = false;
+
+        for (let p = 1; p <= totalPeriods && extBal > 0.01; p++) {
+            if (!lumpApplied && p > startPeriod && lumpSum > 0) {
+                extBal = Math.max(0, extBal - lumpSum);
+                lumpApplied = true;
+                if (extBal <= 0.01) {
+                    extPeriods = p - 1;
+                    break;
+                }
+            }
+            const interest = extBal * r;
+            extInterest += interest;
+            const extra = p > startPeriod ? extraPerPeriod : 0;
+            extBal = Math.max(0, extBal + interest - (pmt + extra));
+            extPeriods = p;
+            if (p % freq === 0) extYearly.push(extBal);
+        }
+        if (extPeriods % freq !== 0) extYearly.push(0);
+
+        return { pmt, stdInterest, stdPeriods, stdYearly, extInterest, extPeriods, extYearly };
+    }
+
+    function renderChart(stdYearly, extYearly, maxBalance) {
+        const wrap = document.getElementById('erChartWrap');
+        const years = Math.max(stdYearly.length, extYearly.length) - 1;
+        if (years <= 0 || maxBalance <= 0) {
+            wrap.innerHTML = '<p style="color:var(--slate-500);">Enter a positive loan balance and term to view the balance chart.</p>';
+            return;
+        }
+
+        const W = 820, H = 300;
+        const pad = { top: 20, right: 20, bottom: 38, left: 68 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const barGroupW = plotW / (years + 1);
+        const barW = Math.max(4, Math.min(18, barGroupW * 0.36));
+
+        let gridLines = '';
+        for (let i = 0; i <= 4; i++) {
+            const val = maxBalance * (1 - i / 4);
+            const y = pad.top + (plotH * i) / 4;
+            const label = val >= 1000 ? '$' + Math.round(val / 1000) + 'k' : '$' + Math.round(val);
+            gridLines += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3" />`;
+            gridLines += `<text x="${pad.left - 10}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${label}</text>`;
+        }
+
+        let bars = '';
+        const step = years > 20 ? 5 : years > 10 ? 2 : 1;
+        for (let yr = 0; yr <= years; yr++) {
+            const sVal = stdYearly[yr] !== undefined ? stdYearly[yr] : 0;
+            const eVal = extYearly[yr] !== undefined ? extYearly[yr] : 0;
+            const cx = pad.left + yr * barGroupW + barGroupW / 2;
+
+            const sH = (sVal / maxBalance) * plotH;
+            const eH = (eVal / maxBalance) * plotH;
+
+            bars += `<rect x="${cx - barW - 1}" y="${pad.top + plotH - sH}" width="${barW}" height="${sH}" rx="2" fill="#1e3a5f"><title>Year ${yr} Standard: ${fmt(sVal)}</title></rect>`;
+            bars += `<rect x="${cx + 1}" y="${pad.top + plotH - eH}" width="${barW}" height="${eH}" rx="2" fill="#f59e0b"><title>Year ${yr} With Extra: ${fmt(eVal)}</title></rect>`;
+
+            if (yr % step === 0 || yr === years) {
+                bars += `<text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#475569">Yr ${yr}</text>`;
+            }
+        }
+
+        wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Side-by-side balance chart comparing standard vs extra repayments">${gridLines}${bars}</svg>`;
+    }
+
+    function update() {
+        const balance = Math.max(0, parseFloat(document.getElementById('erBalance').value) || 0);
+        const rate = Math.max(0, parseFloat(document.getElementById('erRate').value) || 0);
+        const term = Math.max(1, parseFloat(document.getElementById('erTerm').value) || 1);
+        const freq = parseInt(document.getElementById('erFreq').value, 10) || 12;
+        const extra = Math.max(0, parseFloat(document.getElementById('erExtra').value) || 0);
+        const lump = Math.max(0, parseFloat(document.getElementById('erLump').value) || 0);
+        const startYears = Math.max(0, parseFloat(document.getElementById('erStartYears').value) || 0);
+
+        const res = simulate(balance, rate, term, freq, extra, lump, startYears);
+        const interestSaved = Math.max(0, res.stdInterest - res.extInterest);
+        const periodsSaved = Math.max(0, res.stdPeriods - res.extPeriods);
+        const monthsSavedTotal = Math.round((periodsSaved / freq) * 12);
+        const yrsSaved = Math.floor(monthsSavedTotal / 12);
+        const mosSaved = monthsSavedTotal % 12;
+
+        const payoff = new Date();
+        const extMonths = Math.round((res.extPeriods / freq) * 12);
+        payoff.setMonth(payoff.getMonth() + extMonths);
+        const payoffStr = payoff.toLocaleDateString('en-AU', { month: 'short', year: 'numeric' });
+
+        const freqLabel = freq === 12 ? '/mo' : freq === 26 ? '/fn' : '/wk';
+
+        document.getElementById('erInterestSaved').textContent = fmt(interestSaved);
+        document.getElementById('erTimeSaved').textContent = `${yrsSaved} yr${yrsSaved !== 1 ? 's' : ''} ${mosSaved} mo${mosSaved !== 1 ? 's' : ''}`;
+        document.getElementById('erPayoffDate').textContent = balance > 0 ? payoffStr : '—';
+        document.getElementById('erStdRepay').textContent = fmt(res.pmt) + freqLabel;
+        document.getElementById('erNewRepay').textContent = fmt(res.pmt + extra) + freqLabel;
+
+        renderChart(res.stdYearly, res.extYearly, balance);
+    }
+
+    ids.forEach((id) => document.getElementById(id).addEventListener('input', update));
+    update();
+})();
+</script>
+</body>
+</html>
