@@ -237,6 +237,80 @@
     }
 
     /* ----------------------------------------------------------------------
+       Calculator 2b: Offset Account Savings
+       ---------------------------------------------------------------------- */
+    function initOffsetCalc() {
+        const root = document.getElementById('calc-offset');
+        if (!root) return;
+
+        let started = false;
+        const fields = ['offAmount', 'offRate', 'offTerm', 'offBalance', 'offFreq'];
+
+        function update() {
+            const amount = Math.max(0, Number(document.getElementById('offAmount').value) || 0);
+            const rate = Math.max(0, Number(document.getElementById('offRate').value) || 0);
+            const term = Math.max(1, Number(document.getElementById('offTerm').value) || 30);
+            const offset = Math.max(0, Number(document.getElementById('offBalance').value) || 0);
+            const freq = Number(document.getElementById('offFreq').value) || 12;
+
+            const payment = calcPeriodicPayment(amount, rate, term, freq, 0);
+            const totalPeriods = term * freq;
+            const totalInterestWithout = Math.max(0, payment * totalPeriods - amount);
+
+            let balance = amount;
+            let totalInterestWith = 0;
+            let periodsWith = 0;
+            const periodicRate = rate / 100 / freq;
+
+            if (amount > 0 && payment > 0) {
+                while (balance > 0.01 && periodsWith < totalPeriods * 2) {
+                    const effectivePrincipal = Math.max(0, balance - offset);
+                    const interest = effectivePrincipal * periodicRate;
+                    totalInterestWith += interest;
+                    const principalPaid = payment - interest;
+                    if (principalPaid <= 0) {
+                        periodsWith = totalPeriods;
+                        totalInterestWith = totalInterestWithout;
+                        break;
+                    }
+                    if (balance + interest <= payment) {
+                        periodsWith += 1;
+                        balance = 0;
+                        break;
+                    }
+                    balance = balance + interest - payment;
+                    periodsWith += 1;
+                }
+            }
+
+            const interestSaved = Math.max(0, totalInterestWithout - totalInterestWith);
+            const periodsSaved = Math.max(0, totalPeriods - periodsWith);
+            const monthsSavedTotal = Math.round((periodsSaved / freq) * 12);
+            const yearsSaved = Math.floor(monthsSavedTotal / 12);
+            const monthsSaved = monthsSavedTotal % 12;
+
+            document.getElementById('offInterestSaved').textContent = formatAUD(interestSaved);
+            document.getElementById('offTimeSaved').textContent = yearsSaved + ' yrs ' + monthsSaved + ' mos';
+            document.getElementById('offInterestWithout').textContent = formatAUD(totalInterestWithout);
+            document.getElementById('offInterestWith').textContent = formatAUD(totalInterestWith);
+        }
+
+        fields.forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', function () {
+                    if (!started) {
+                        started = true;
+                        trackEvent('calculator_start', { calculator: 'offset_account' });
+                    }
+                    update();
+                });
+            }
+        });
+        update();
+    }
+
+    /* ----------------------------------------------------------------------
        Calculator 3: Refinance Comparison
        ---------------------------------------------------------------------- */
     function initRefinanceCalc() {
@@ -390,6 +464,7 @@
         initEnquiryForms();
         initBorrowingPowerCalc();
         initHomeLoanCalc();
+        initOffsetCalc();
         initRefinanceCalc();
         initCarLoanCalc();
         initTruckEquipmentCalc();
