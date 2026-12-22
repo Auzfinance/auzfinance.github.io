@@ -1,16 +1,23 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-E2G47ZYH74"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-E2G47ZYH74');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Auz Finance | Finance for Your Next Move — Melbourne Finance Broker</title>
-    <meta name="description" content="Your Melbourne finance broker for home loans, car finance, truck & equipment finance, and business funding. Use our calculators or speak with a broker.">
+    <title>Mortgage Broker Mickleham &amp; Melbourne | Auz Finance</title>
+    <meta name="description" content="Auz Finance provides personalised mortgage broking in Melbourne. Speak directly with Manpreet Shoker, explore 40+ lenders and arrange flexible appointments.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://auzfinance.com/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://auzfinance.com/">
-    <meta property="og:title" content="Auz Finance | Finance for Your Next Move — Melbourne Finance Broker">
-    <meta property="og:description" content="Your Melbourne finance broker for home loans, car finance, truck & equipment finance, and business funding. Use our calculators or speak with a broker.">
+    <meta property="og:title" content="Mortgage Broker Mickleham &amp; Melbourne | Auz Finance">
+    <meta property="og:description" content="Auz Finance provides personalised mortgage broking in Melbourne. Speak directly with Manpreet Shoker, explore 40+ lenders and arrange flexible appointments.">
     <meta property="og:image" content="https://auzfinance.com/final-logo-normal.png">
     <link rel="icon" href="/final-logo-normal.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,14 +25,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="/styles.css">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QE9RG0605S"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-QE9RG0605S');
-    </script>
-    <script type="application/ld+json">
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "FinancialService",
@@ -132,172 +132,153 @@
 </header>
 
 <main>
-    <!-- 2. Hero -->
+    <!-- 1. Hero section with photograph and enquiry form -->
     <section class="hero">
-        <div class="container hero-grid">
+        <div class="container hero-grid" style="align-items:start;">
             <div>
-                <span class="hero-badge"><i class="fas fa-shield-alt"></i> Melbourne &amp; Northern Suburbs Finance Broker</span>
-                <h1>Finance for your next move.</h1>
-                <p class="hero-lead">Your Melbourne finance broker for home, vehicle and business finance.</p>
-                <p class="hero-sub">Looking for a mortgage broker in Melbourne? Auz Finance helps customers explore home loans, car finance, truck and equipment finance, and business funding with clear comparisons and practical guidance.</p>
-                <div class="hero-actions">
-                    <a href="#pathways" class="btn btn-gold">Explore Finance Options</a>
-                    <a href="/contact/" class="btn btn-outline-light">Speak to a Broker</a>
+                <span class="hero-badge"><i class="fas fa-shield-alt"></i> Mickleham, Melbourne &amp; Australia-Wide</span>
+                <h1>Personalised Mortgage Broking in Melbourne &amp; Australia-Wide</h1>
+                <p class="hero-lead">Deal directly with Manpreet Shoker, mortgage broker at Auz Finance.</p>
+                <p class="hero-sub">Based in Mickleham, Melbourne, Auz Finance gives you direct access to one dedicated broker, options across more than 40 lenders, and flexible evening and weekend appointments.</p>
+                <div class="hero-actions" style="margin-bottom:2rem;">
+                    <a href="tel:+61425856164" class="btn btn-gold"><i class="fas fa-phone"></i> +61 425 856 164</a>
+                    <a href="#meet-manpreet" class="btn btn-outline-light">Meet Manpreet Shoker</a>
+                </div>
+                <div class="hero-media">
+                    <img src="/images/new-website-images/home-loan-main.jpg" alt="Auz Finance — Manpreet Shoker, Mortgage Broker in Mickleham and Melbourne">
                 </div>
             </div>
-            <div class="hero-media">
-                <img src="/images/new-website-images/home-loan-main.jpg" alt="Auz Finance Melbourne finance broker">
+
+            <div class="enquiry-box" id="enquiry-form" style="color:var(--slate-900);">
+                <h2 style="font-size:1.45rem; margin-bottom:0.35rem; color:var(--navy-900);">Start Your Enquiry</h2>
+                <p style="font-size:0.9rem; color:var(--slate-600); margin-bottom:1.25rem;">Tell us what you are looking to finance, then share your contact details for a prompt follow-up.</p>
+                <form class="auz-enquiry-form" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="412a3906-7de5-4d7d-9d28-0584b6f2d9af">
+                    <input type="hidden" name="to" value="manpreet@auzfinance.com">
+                    <input type="hidden" name="subject" value="New Finance Enquiry - Auz Finance">
+                    <input type="hidden" name="from_name" value="Auz Finance Website">
+                    <input type="hidden" name="source_page" value="/">
+                    <input type="checkbox" name="botcheck" style="display:none;">
+
+                    <div class="stage-indicator">
+                        <div class="stage-pill active" data-pill="1">1. Finance Need</div>
+                        <div class="stage-pill" data-pill="2">2. Contact Details</div>
+                    </div>
+
+                    <div class="form-stage active" data-stage="1">
+                        <div class="form-group" style="margin-bottom:1rem;">
+                            <label for="service">Finance Category *</label>
+                            <select class="form-control" id="service" name="service" required><option value="">Select finance category</option><option value="home-loans">Home Loans</option><option value="first-home-buyers">First Home Buyers</option><option value="refinance-home-loans">Refinance Home Loans</option><option value="investment-property-loans">Investment Property Loans</option><option value="car-finance">Car Finance</option><option value="truck-finance">Truck Finance</option><option value="equipment-finance">Equipment Finance</option><option value="commercial-vehicle-finance">Commercial Vehicle Finance</option><option value="business-finance">Business Finance</option><option value="commercial-property-finance">Commercial Property Finance</option><option value="working-capital-business-expansion">Working Capital &amp; Business Expansion</option></select>
+                        </div>
+                        <div class="form-row" style="margin-bottom:1rem;">
+                            <div class="form-group">
+                                <label for="approxAmount">Approximate Amount *</label>
+                                <select class="form-control" id="approxAmount" name="approx_amount" required>
+                                    <option value="">Select range</option>
+                                    <option value="Under $50,000">Under $50,000</option>
+                                    <option value="$50,000 - $150,000">$50,000 – $150,000</option>
+                                    <option value="$150,000 - $500,000">$150,000 – $500,000</option>
+                                    <option value="$500,000 - $1,000,000">$500,000 – $1,000,000</option>
+                                    <option value="Over $1,000,000">Over $1,000,000</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="timeframe">Timeframe *</label>
+                                <select class="form-control" id="timeframe" name="timeframe" required>
+                                    <option value="">Select timing</option>
+                                    <option value="Immediately / Ready now">Immediately / Ready now</option>
+                                    <option value="Within 1-3 months">Within 1–3 months</option>
+                                    <option value="3-6 months">3–6 months</option>
+                                    <option value="Just researching">Just researching</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom:1.25rem;">
+                            <label for="purpose">Brief Purpose / Notes</label>
+                            <textarea class="form-control" id="purpose" name="message" rows="3" placeholder="e.g. Purchasing first home in Mickleham, refinancing existing loan, or financing a work ute"></textarea>
+                        </div>
+                        <button type="button" class="btn btn-primary" style="width:100%;" data-next-stage>Continue to Contact Details <i class="fas fa-arrow-right"></i></button>
+                    </div>
+
+                    <div class="form-stage" data-stage="2">
+                        <div class="form-row" style="margin-bottom:1rem;">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input class="form-control" type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input class="form-control" type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-row" style="margin-bottom:1rem;">
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input class="form-control" type="tel" id="phone" name="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input class="form-control" type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0.75rem;">
+                            <label for="preferredContact">Preferred Contact Method</label>
+                            <select class="form-control" id="preferredContact" name="preferred_contact">
+                                <option value="Phone">Phone Call</option>
+                                <option value="Email">Email</option>
+                                <option value="WhatsApp">WhatsApp</option>
+                            </select>
+                        </div>
+                        <label class="consent-row">
+                            <input type="checkbox" name="privacy_consent" required>
+                            <span>I consent to Auz Finance contacting me regarding this enquiry in accordance with the <a href="/contact/#privacy" style="text-decoration:underline;">Privacy &amp; Consent Notice</a>.</span>
+                        </label>
+                        <div style="display:flex; gap:0.75rem;">
+                            <button type="button" class="btn btn-outline" data-prev-stage>Back</button>
+                            <button type="submit" class="btn btn-gold" style="flex:1;">Submit Enquiry</button>
+                        </div>
+                        <p class="form-status" style="margin-top:0.75rem; font-size:0.88rem;"></p>
+                    </div>
+                </form>
             </div>
         </div>
     </section>
 
-    <!-- 3. Four Finance Pathways -->
-    <section class="section" id="pathways">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-eyebrow">Four Core Categories</span>
-                <h2>Choose the finance pathway that fits your goal</h2>
-                <p>Every finance need is different. Select a category below to explore dedicated options, calculators, and next steps.</p>
-            </div>
-            <div class="grid-4">
-                <article class="card">
-                    <div class="card-icon"><i class="fas fa-home"></i></div>
-                    <h3>Home Loans</h3>
-                    <p>First home buyers, refinancing, and investment property loans structured around your deposit and borrowing position.</p>
-                    <a href="/home-loans/" class="card-link">Explore Home Loans <i class="fas fa-arrow-right"></i></a>
-                </article>
-                <article class="card">
-                    <div class="card-icon"><i class="fas fa-car"></i></div>
-                    <h3>Car Finance</h3>
-                    <p>Personal and eligible business vehicle finance for new or used cars, with clear repayment estimates.</p>
-                    <a href="/car-finance/" class="card-link">Explore Car Finance <i class="fas fa-arrow-right"></i></a>
-                </article>
-                <article class="card">
-                    <div class="card-icon"><i class="fas fa-truck"></i></div>
-                    <h3>Truck &amp; Equipment Finance</h3>
-                    <p>Heavy vehicles, commercial utes, vans, machinery, and business equipment funding with flexible structures.</p>
-                    <a href="/truck-finance/" class="card-link">Explore Truck &amp; Equipment <i class="fas fa-arrow-right"></i></a>
-                </article>
-                <article class="card">
-                    <div class="card-icon"><i class="fas fa-briefcase"></i></div>
-                    <h3>Business Finance</h3>
-                    <p>Commercial property finance, working capital, and business expansion funding tailored to cash flow.</p>
-                    <a href="/business-finance/" class="card-link">Explore Business Finance <i class="fas fa-arrow-right"></i></a>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. Calculator Lead-Magnet Feature -->
-    <section class="section section-alt">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-eyebrow">Interactive Tools</span>
-                <h2>Estimate your numbers before you apply</h2>
-                <p>Use our calculators with transparent assumptions—no forced sign-up required to view your indicative results.</p>
-            </div>
-            <div class="grid-3">
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-calculator"></i></div>
-                    <h3>Borrowing Power Calculator</h3>
-                    <p>Estimate an indicative borrowing range based on income, expenses, existing debts, and dependants.</p>
-                    <a href="/calculators/borrowing-power/" class="card-link">Open Calculator <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-house-user"></i></div>
-                    <h3>Home Loan Repayments</h3>
-                    <p>Model weekly, fortnightly, or monthly repayments and total interest across different loan terms.</p>
-                    <a href="/calculators/home-loan-repayments/" class="card-link">Open Calculator <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-car-side"></i></div>
-                    <h3>Car Loan Calculator</h3>
-                    <p>Estimate vehicle loan repayments after your deposit or trade-in, with clear rate assumptions.</p>
-                    <a href="/calculators/car-loan/" class="card-link">Open Calculator <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-            <div style="text-align:center; margin-top:2rem;">
-                <a href="/calculators/" class="btn btn-primary">Explore All Calculators</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- 5. Our Expertise -->
-    <section class="section" style="background:var(--slate-50, #f8fafc);">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-eyebrow">Our Expertise</span>
-                <h2>Tailored Finance Across Every Stage</h2>
-                <p>From your first home to expanding your commercial fleet, we structure lending around your goals and cash flow.</p>
-            </div>
-            <div class="grid-3">
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-home"></i></div>
-                    <h3>Home &amp; Investment Loans</h3>
-                    <p>First home buyer strategies, owner-occupier purchases, refinancing for sharper rates, and investment property structuring.</p>
-                    <a href="/home-loans/" class="card-link">Explore Home Loans <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-truck"></i></div>
-                    <h3>Vehicle, Truck &amp; Equipment</h3>
-                    <p>Chattel mortgages, commercial hire purchase, and asset finance for cars, utes, heavy trucks, and business machinery.</p>
-                    <a href="/truck-finance/" class="card-link">Explore Asset Finance <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-briefcase"></i></div>
-                    <h3>Business &amp; Commercial</h3>
-                    <p>Working capital facilities, commercial property loans, and business expansion funding built around your financials.</p>
-                    <a href="/business-finance/" class="card-link">Explore Business Finance <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 5b. How Much Can I Borrow? -->
-    <section class="section" style="background:linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); color:#fff;">
-        <div class="container" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:2rem;">
-            <div style="max-width:620px;">
-                <span class="section-eyebrow" style="color:var(--gold-400, #fbbf24);">Borrowing Capacity</span>
-                <h2 style="color:#fff; margin-bottom:0.75rem;">How Much Can I Borrow?</h2>
-                <p style="color:rgba(255,255,255,0.85); margin-bottom:0;">Get a realistic estimate of your borrowing power in minutes. Our calculator factors in your income, living expenses, and existing commitments—no forced sign-up required.</p>
-            </div>
-            <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-                <a href="/calculators/borrowing-power/" class="btn btn-primary" style="background:var(--gold-500, #f59e0b); color:#0f172a; border:none;">Calculate Borrowing Power</a>
-                <a href="/contact/" class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.4);">Request a Broker Assessment</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6. Why Choose Auz Finance? -->
+    <!-- 2. Why Choose Auz Finance? -->
     <section class="section">
         <div class="container">
             <div class="section-header">
                 <span class="section-eyebrow">Why Choose Auz Finance?</span>
-                <h2>Practical broking built on clarity</h2>
-                <p>We focus on clear explanations, suitable structures, and responsive communication from first enquiry to settlement.</p>
+                <h2>Personalised broking built around your goals</h2>
+                <p>Clear communication, broad lender choice, and flexible support from initial enquiry through to settlement and beyond.</p>
             </div>
-            <div class="grid-3">
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-layer-group"></i></div>
-                    <h3>Multi-Category Guidance</h3>
-                    <p>Whether you are buying a home, upgrading a work ute, or funding business equipment, you work with one broker who understands how each facility fits together.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-balance-scale"></i></div>
-                    <h3>Transparent Comparisons</h3>
-                    <p>We explain rates, fees, deposit requirements, and loan features plainly so you can weigh your options without guesswork.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-hands-helping"></i></div>
-                    <h3>End-to-End Support</h3>
-                    <p>From initial borrowing assessment and paperwork preparation through to lender submission and settlement, we keep you informed.</p>
-                </div>
+            <div class="grid-4">
+                <article class="card">
+                    <div class="card-icon"><i class="fas fa-user-tie"></i></div>
+                    <h3>One Dedicated Broker</h3>
+                    <p>You deal directly with Manpreet Shoker from start to finish, rather than being passed between different brokers or a call centre.</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon"><i class="fas fa-university"></i></div>
+                    <h3>40+ Lenders</h3>
+                    <p>Access to a panel of more than 40 lenders so we can compare policies, structures, and features suited to your circumstances.</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
+                    <h3>Flexible Appointments</h3>
+                    <p>Evening and weekend appointments are available, and meetings can be arranged at convenient locations including your premises when required.</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon"><i class="fas fa-award"></i></div>
+                    <h3>Experienced Guidance</h3>
+                    <p>Backed by over two years of mortgage broking experience, helping clients across Mickleham, Melbourne, and Australia-wide.</p>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- 6b. Meet Your Broker -->
-    <section class="section" style="background:var(--slate-50);">
+    <!-- 3. Meet Manpreet Shoker (kept as is) -->
+    <section class="section" id="meet-manpreet" style="background:var(--slate-50);">
         <div class="container">
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:2.5rem; align-items:center;">
                 <div style="max-width:420px; margin:0 auto;">
@@ -321,35 +302,58 @@
         </div>
     </section>
 
-    <!-- 7. Our Lending Process -->
+    <!-- 4. Our Personalised Approach -->
     <section class="section section-navy">
         <div class="container">
             <div class="section-header">
-                <span class="section-eyebrow">Our Lending Process</span>
-                <h2>From First Chat to Settlement</h2>
-                <p>A clear, step-by-step approach designed to keep your application moving smoothly.</p>
+                <span class="section-eyebrow">Our Personalised Approach</span>
+                <h2>How we work with you</h2>
+                <p>A straightforward, transparent process tailored to your schedule and borrowing goals.</p>
             </div>
             <div class="grid-3">
                 <div class="card" style="background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.14); color:#fff;">
                     <div class="card-icon" style="background:var(--gold-500); color:var(--navy-950);">1</div>
-                    <h3 style="color:#fff;">Tell us what you need</h3>
-                    <p style="color:rgba(255,255,255,0.8);">Share your finance category, approximate amount, and timeframe using our short enquiry form or by phone.</p>
+                    <h3 style="color:#fff;">Listen &amp; Understand</h3>
+                    <p style="color:rgba(255,255,255,0.82);">We start by understanding your goals, financial position, and preferred meeting time—whether by phone, video, or in person.</p>
                 </div>
                 <div class="card" style="background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.14); color:#fff;">
                     <div class="card-icon" style="background:var(--gold-500); color:var(--navy-950);">2</div>
-                    <h3 style="color:#fff;">Discuss options &amp; information</h3>
-                    <p style="color:rgba(255,255,255,0.8);">We review your situation, explain suitable loan structures and documentation, and answer your questions.</p>
+                    <h3 style="color:#fff;">Compare Suitable Options</h3>
+                    <p style="color:rgba(255,255,255,0.82);">We review options across more than 40 lenders and explain rates, fees, and loan features in plain English.</p>
                 </div>
                 <div class="card" style="background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.14); color:#fff;">
                     <div class="card-icon" style="background:var(--gold-500); color:var(--navy-950);">3</div>
-                    <h3 style="color:#fff;">Proceed with an application</h3>
-                    <p style="color:rgba(255,255,255,0.8);">If an option is suitable, we prepare and submit your application and coordinate with the lender through to settlement.</p>
+                    <h3 style="color:#fff;">Manage Through to Settlement</h3>
+                    <p style="color:rgba(255,255,255,0.82);">Once you choose a suitable option, we prepare your paperwork, lodge the application, and coordinate with the lender to settlement.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 7b. Google Reviews -->
+    <!-- 5. Your Mortgage Journey Doesn't End at Settlement -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">Ongoing Support</span>
+                <h2>Your Mortgage Journey Doesn't End at Settlement</h2>
+                <p>Auz Finance aims to build long-term relationships and provide ongoing mortgage assistance well after your loan settles.</p>
+            </div>
+            <div class="grid-2">
+                <article class="card">
+                    <div class="card-icon"><i class="fas fa-sync-alt"></i></div>
+                    <h3>Proactive Annual Reviews</h3>
+                    <p>We proactively contact existing home loan clients for annual reviews to check that your loan structure and rate remain suitable as your circumstances evolve.</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Long-Term Assistance</h3>
+                    <p>Whenever you have a question about your loan, are considering a refinance, or are planning your next purchase, you can reach Manpreet directly.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Existing Google Reviews section (kept as is) -->
     <section class="section" style="background:#f8fafc;">
         <div class="container">
             <div class="section-header">
@@ -367,7 +371,7 @@
         </div>
     </section>
 
-    <!-- 7. Selected Case Studies -->
+    <!-- Selected Case Studies (kept as is) -->
     <section class="section">
         <div class="container">
             <div class="section-header">
@@ -390,7 +394,7 @@
         </div>
     </section>
 
-    <!-- 8. Melbourne / Local Relevance -->
+    <!-- Local Service (kept as is) -->
     <section class="section section-alt">
         <div class="container">
             <div class="section-header">
@@ -423,141 +427,49 @@
         </div>
     </section>
 
-    <!-- 9. Articles / Latest Guides -->
+    <!-- 7. Frequently Asked Questions -->
     <section class="section">
         <div class="container">
             <div class="section-header">
-                <span class="section-eyebrow">Guides &amp; Insights</span>
-                <h2>Helpful finance articles</h2>
-                <p>Plain-English guides to help you prepare before speaking with a lender.</p>
+                <span class="section-eyebrow">FAQ</span>
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about working with Auz Finance.</p>
             </div>
-            <div class="grid-3">
-                <article class="card">
-                    <h3>What lenders look at when assessing borrowing power</h3>
-                    <p>Understand how income, living expenses, existing debts, and assessment buffers affect your borrowing range.</p>
-                    <a href="/articles/" class="card-link">Read Guide <i class="fas fa-arrow-right"></i></a>
-                </article>
-                <article class="card">
-                    <h3>When does refinancing a home loan make sense?</h3>
-                    <p>Key factors to weigh—including interest rate differences, discharge fees, and remaining loan term.</p>
-                    <a href="/articles/" class="card-link">Read Guide <i class="fas fa-arrow-right"></i></a>
-                </article>
-                <article class="card">
-                    <h3>Chattel mortgage vs. commercial hire purchase</h3>
-                    <p>A practical overview of common structures used for trucks, utes, and business equipment.</p>
-                    <a href="/articles/" class="card-link">Read Guide <i class="fas fa-arrow-right"></i></a>
-                </article>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Who will I deal with at Auz Finance?</summary>
+                    <p>You will deal directly with Manpreet Shoker, your mortgage broker at Auz Finance, from your initial enquiry through to settlement and ongoing reviews.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How many lenders does Auz Finance have access to?</summary>
+                    <p>Auz Finance has access to more than 40 lenders, allowing us to compare different loan structures, policies, and features for your situation.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I book an appointment outside standard business hours?</summary>
+                    <p>Yes. Evening and weekend appointments are available, and appointments can be arranged at convenient locations, including your premises when required.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Do you only serve clients in Mickleham and Melbourne?</summary>
+                    <p>No. While Auz Finance operates from Mickleham in Melbourne, we serve clients across Australia.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What happens after my home loan settles?</summary>
+                    <p>Auz Finance proactively contacts existing home loan clients for annual reviews and provides ongoing mortgage assistance as your needs change.</p>
+                </details>
             </div>
         </div>
     </section>
 
-    <!-- 10. Final Enquiry CTA -->
+    <!-- 8. Final call to action -->
     <section class="section section-alt">
-        <div class="container content-grid">
-            <div>
-                <span class="section-eyebrow">Next Step</span>
-                <h2 style="font-size:2rem; color:var(--navy-900); margin-bottom:0.75rem;">Ready to discuss your finance options?</h2>
-                <p style="color:var(--slate-600); margin-bottom:1.25rem;">Speak directly with Auz Finance on <a href="tel:+61425856164" style="font-weight:600;">+61 425 856 164</a> or complete our short two-step enquiry form.</p>
-                <ul style="list-style:none; display:flex; flex-direction:column; gap:0.5rem; color:var(--slate-700);">
-                    <li><i class="fas fa-check" style="color:var(--gold-600); margin-right:0.5rem;"></i> Clear, obligation-free initial discussion</li>
-                    <li><i class="fas fa-check" style="color:var(--gold-600); margin-right:0.5rem;"></i> Home, car, truck, equipment &amp; business finance</li>
-                    <li><i class="fas fa-check" style="color:var(--gold-600); margin-right:0.5rem;"></i> Melbourne &amp; Australia-wide service</li>
-                </ul>
+        <div class="container" style="text-align:center; max-width:720px;">
+            <span class="section-eyebrow">Get Started</span>
+            <h2 style="font-size:2rem; color:var(--navy-900); margin-bottom:0.75rem;">Ready to discuss your finance options?</h2>
+            <p style="color:var(--slate-600); margin-bottom:1.5rem;">Speak directly with Manpreet Shoker on <a href="tel:+61425856164" style="font-weight:600;">+61 425 856 164</a> or complete the enquiry form at the top of this page.</p>
+            <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:1rem;">
+                <a href="#enquiry-form" class="btn btn-primary">Go to Enquiry Form</a>
+                <a href="tel:+61425856164" class="btn btn-gold"><i class="fas fa-phone"></i> Call +61 425 856 164</a>
             </div>
-            
-<div class="enquiry-box" id="enquiry-form">
-    <h3 style="margin-bottom:0.35rem; color:var(--navy-900);">Start Your Enquiry</h3>
-    <p style="font-size:0.9rem; color:var(--slate-600); margin-bottom:1.25rem;">Tell us what you are looking to finance, then share your contact details for a prompt follow-up.</p>
-    <form class="auz-enquiry-form" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="412a3906-7de5-4d7d-9d28-0584b6f2d9af">
-        <input type="hidden" name="to" value="manpreet@auzfinance.com">
-        <input type="hidden" name="subject" value="New Finance Enquiry - Auz Finance">
-        <input type="hidden" name="from_name" value="Auz Finance Website">
-        <input type="hidden" name="source_page" value="/">
-        <input type="checkbox" name="botcheck" style="display:none;">
-
-        <div class="stage-indicator">
-            <div class="stage-pill active" data-pill="1">1. Finance Need</div>
-            <div class="stage-pill" data-pill="2">2. Contact Details</div>
-        </div>
-
-        <div class="form-stage active" data-stage="1">
-            <div class="form-group" style="margin-bottom:1rem;">
-                <label for="service">Finance Category *</label>
-                <select class="form-control" id="service" name="service" required><option value="">Select finance category</option><option value="home-loans">Home Loans</option><option value="first-home-buyers">First Home Buyers</option><option value="refinance-home-loans">Refinance Home Loans</option><option value="investment-property-loans">Investment Property Loans</option><option value="car-finance">Car Finance</option><option value="truck-finance">Truck Finance</option><option value="equipment-finance">Equipment Finance</option><option value="commercial-vehicle-finance">Commercial Vehicle Finance</option><option value="business-finance">Business Finance</option><option value="commercial-property-finance">Commercial Property Finance</option><option value="working-capital-business-expansion">Working Capital & Business Expansion</option></select>
-            </div>
-            <div class="form-row" style="margin-bottom:1rem;">
-                <div class="form-group">
-                    <label for="approxAmount">Approximate Amount *</label>
-                    <select class="form-control" id="approxAmount" name="approx_amount" required>
-                        <option value="">Select range</option>
-                        <option value="Under $50,000">Under $50,000</option>
-                        <option value="$50,000 - $150,000">$50,000 – $150,000</option>
-                        <option value="$150,000 - $500,000">$150,000 – $500,000</option>
-                        <option value="$500,000 - $1,000,000">$500,000 – $1,000,000</option>
-                        <option value="Over $1,000,000">Over $1,000,000</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="timeframe">Timeframe *</label>
-                    <select class="form-control" id="timeframe" name="timeframe" required>
-                        <option value="">Select timing</option>
-                        <option value="Immediately / Ready now">Immediately / Ready now</option>
-                        <option value="Within 1-3 months">Within 1–3 months</option>
-                        <option value="3-6 months">3–6 months</option>
-                        <option value="Just researching">Just researching</option>
-                    </select>
-                </div>
-            </div>
-            <div class="form-group" style="margin-bottom:1.25rem;">
-                <label for="purpose">Brief Purpose / Notes</label>
-                <textarea class="form-control" id="purpose" name="message" rows="3" placeholder="e.g. Purchasing first home in Mickleham, refinancing existing loan, or financing a work ute"></textarea>
-            </div>
-            <button type="button" class="btn btn-primary" style="width:100%;" data-next-stage>Continue to Contact Details <i class="fas fa-arrow-right"></i></button>
-        </div>
-
-        <div class="form-stage" data-stage="2">
-            <div class="form-row" style="margin-bottom:1rem;">
-                <div class="form-group">
-                    <label for="firstName">First Name *</label>
-                    <input class="form-control" type="text" id="firstName" name="firstName" required>
-                </div>
-                <div class="form-group">
-                    <label for="lastName">Last Name *</label>
-                    <input class="form-control" type="text" id="lastName" name="lastName" required>
-                </div>
-            </div>
-            <div class="form-row" style="margin-bottom:1rem;">
-                <div class="form-group">
-                    <label for="phone">Phone Number *</label>
-                    <input class="form-control" type="tel" id="phone" name="phone" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">Email Address *</label>
-                    <input class="form-control" type="email" id="email" name="email" required>
-                </div>
-            </div>
-            <div class="form-group" style="margin-bottom:0.75rem;">
-                <label for="preferredContact">Preferred Contact Method</label>
-                <select class="form-control" id="preferredContact" name="preferred_contact">
-                    <option value="Phone">Phone Call</option>
-                    <option value="Email">Email</option>
-                    <option value="WhatsApp">WhatsApp</option>
-                </select>
-            </div>
-            <label class="consent-row">
-                <input type="checkbox" name="privacy_consent" required>
-                <span>I consent to Auz Finance contacting me regarding this enquiry in accordance with the <a href="/contact/#privacy" style="text-decoration:underline;">Privacy &amp; Consent Notice</a>.</span>
-            </label>
-            <div style="display:flex; gap:0.75rem;">
-                <button type="button" class="btn btn-outline" data-prev-stage>Back</button>
-                <button type="submit" class="btn btn-gold" style="flex:1;">Submit Enquiry</button>
-            </div>
-            <p class="form-status" style="margin-top:0.75rem; font-size:0.88rem;"></p>
-        </div>
-    </form>
-</div>
-
         </div>
     </section>
 </main>
