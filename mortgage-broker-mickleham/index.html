@@ -10,14 +10,14 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mortgage and Finance Broker in Mickleham | Auz Finance</title>
-    <meta name="description" content="Local home loan, refinancing, car, and commercial finance support from our Mickleham VIC 3064 office.">
+    <title>Mortgage Broker Mickleham VIC | Home Loans | Auz Finance</title>
+    <meta name="description" content="Local mortgage broker in Mickleham. Compare 40+ lenders for home loans, first-home buyers and refinancing. Flexible appointments with Auz Finance.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://auzfinance.com/mortgage-broker-mickleham/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://auzfinance.com/mortgage-broker-mickleham/">
-    <meta property="og:title" content="Mortgage and Finance Broker in Mickleham | Auz Finance">
-    <meta property="og:description" content="Local home loan, refinancing, car, and commercial finance support from our Mickleham VIC 3064 office.">
+    <meta property="og:title" content="Mortgage Broker Mickleham VIC | Home Loans | Auz Finance">
+    <meta property="og:description" content="Local mortgage broker in Mickleham. Compare 40+ lenders for home loans, first-home buyers and refinancing. Flexible appointments with Auz Finance.">
     <meta property="og:image" content="https://auzfinance.com/final-logo-normal.png">
     <link rel="icon" href="/final-logo-normal.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +25,566 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": ["FinancialService", "LocalBusiness"],
+          "@id": "https://auzfinance.com/mortgage-broker-mickleham/#localbusiness",
+          "name": "Auz Finance",
+          "url": "https://auzfinance.com/mortgage-broker-mickleham/",
+          "image": "https://auzfinance.com/final-logo-normal.png",
+          "telephone": "+61 425 856 164",
+          "email": "manpreet@auzfinance.com",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "11 Stettler Blvd",
+            "addressLocality": "Mickleham",
+            "addressRegion": "VIC",
+            "postalCode": "3064",
+            "addressCountry": "AU"
+          },
+          "areaServed": [
+            {
+              "@type": "Place",
+              "name": "Mickleham VIC 3064"
+            }
+          ],
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ],
+              "opens": "09:00",
+              "closes": "19:00"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://auzfinance.com/mortgage-broker-mickleham/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can I buy a home in Mickleham with less than a 20% deposit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, depending on your eligibility, lender policy, and whether you qualify for a government guarantee scheme (such as the 5% Deposit Scheme) or Lenders Mortgage Insurance (LMI). We can compare options across our lender panel."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I apply if I recently changed jobs or am self-employed?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Different lenders treat probation periods, casual income, and self-employed or company/trust financials differently. We match your situation to lenders whose policies fit your income profile."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you offer appointments outside standard 9–5 hours?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Appointments are available from 9 am to 7 pm, seven days a week by arrangement—at our Mickleham office, by home visit, or via phone/video."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <style>
+        .page-hero {
+            padding: 3.5rem 0 3.25rem;
+        }
+        .page-hero h1 {
+            font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+        .page-hero p {
+            max-width: 68ch;
+            font-size: 1.06rem;
+            line-height: 1.6;
+        }
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin-top: 1.5rem;
+        }
+        .btn-hero-call {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+        }
+        .btn-hero-call:hover {
+            background: #ffffff;
+            color: var(--navy-900) !important;
+        }
+
+        /* Trust Strip */
+        .trust-strip {
+            background: var(--white);
+            border-bottom: 1px solid var(--slate-200);
+            padding: 1.5rem 0;
+        }
+        .trust-strip-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+        }
+        .trust-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            padding: 1rem 1.1rem;
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-md);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .trust-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+            border-color: #cbd5e1;
+        }
+        .trust-card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--navy-50);
+            color: var(--navy-900);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+        .trust-card h2 {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--navy-900);
+            margin-bottom: 0.2rem;
+            line-height: 1.3;
+        }
+        .trust-card p {
+            font-size: 0.84rem;
+            color: var(--slate-600);
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        /* Alternating Sections */
+        .section--white {
+            background: var(--white);
+            padding: 3.5rem 0;
+        }
+        .section--tinted {
+            background: var(--slate-50);
+            border-top: 1px solid var(--slate-200);
+            border-bottom: 1px solid var(--slate-200);
+            padding: 3.5rem 0;
+        }
+        .section-header {
+            max-width: 72ch;
+            margin-bottom: 2rem;
+        }
+        .section-header h2 {
+            font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+            color: var(--navy-900);
+            line-height: 1.25;
+            margin-bottom: 0.6rem;
+        }
+        .section-header p {
+            color: var(--slate-600);
+            font-size: 1rem;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        /* Intro + Sticky Enquiry Grid */
+        .mickleham-intro-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+            gap: 2.25rem;
+            align-items: start;
+        }
+        .intro-copy {
+            max-width: 68ch;
+        }
+        .intro-copy h2 {
+            font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+            color: var(--navy-900);
+            line-height: 1.25;
+            margin-bottom: 0.85rem;
+        }
+        .intro-copy p {
+            color: var(--slate-700);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+        .intro-highlights {
+            list-style: none;
+            display: grid;
+            gap: 0.7rem;
+            margin-top: 1.25rem;
+        }
+        .intro-highlights li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            padding: 0.75rem 0.9rem;
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            color: var(--slate-700);
+        }
+        .intro-highlights li i {
+            color: var(--gold-600);
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+        }
+        #enquiry-form.enquiry-box {
+            padding: 1.75rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--slate-200);
+            box-shadow: var(--shadow-md);
+            background: var(--white);
+        }
+
+        /* Service Cards (FHB & Refinancing) */
+        .service-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+        .service-card {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: #cbd5e1;
+        }
+        .service-card-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--navy-900);
+            background: var(--navy-50);
+            padding: 0.28rem 0.65rem;
+            border-radius: 999px;
+            margin-bottom: 0.85rem;
+            width: fit-content;
+        }
+        .service-card h2 {
+            font-size: 1.35rem;
+            color: var(--navy-900);
+            line-height: 1.3;
+            margin-bottom: 0.7rem;
+        }
+        .service-card p {
+            color: var(--slate-700);
+            font-size: 0.96rem;
+            line-height: 1.65;
+            margin-bottom: 1rem;
+        }
+        .service-card ul {
+            margin: 0 0 1.25rem 1.15rem;
+            color: var(--slate-700);
+            display: grid;
+            gap: 0.55rem;
+            font-size: 0.94rem;
+            line-height: 1.55;
+        }
+        .card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--slate-200);
+        }
+        .card-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 0.9rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .card-btn--primary {
+            background: var(--navy-900);
+            color: #ffffff !important;
+        }
+        .card-btn--primary:hover {
+            background: var(--navy-800);
+        }
+        .card-btn--calc {
+            background: var(--gold-100);
+            color: #6b4500 !important;
+            border: 1px solid #e6b84c;
+        }
+        .card-btn--calc:hover {
+            background: var(--gold-500);
+            border-color: var(--gold-500);
+            color: #ffffff !important;
+        }
+        .card-btn--ghost {
+            background: var(--slate-100);
+            color: var(--navy-900) !important;
+        }
+        .card-btn--ghost:hover {
+            background: var(--slate-200);
+        }
+        .calc-note {
+            font-size: 0.8rem;
+            color: var(--slate-500);
+            margin-top: 0.6rem;
+            margin-bottom: 0;
+        }
+
+        /* 5-Step Process Stepper */
+        .process-stepper {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 1rem;
+            list-style: none;
+            position: relative;
+            margin-top: 1.5rem;
+        }
+        .process-step {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-md);
+            padding: 1.25rem 1rem;
+            position: relative;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .process-step:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+        .step-number {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--navy-900);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.92rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+        }
+        .process-step h3 {
+            font-size: 0.98rem;
+            color: var(--navy-900);
+            line-height: 1.35;
+            margin-bottom: 0.4rem;
+        }
+        .process-step p {
+            font-size: 0.88rem;
+            color: var(--slate-600);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+        .info-panel {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 1.65rem;
+        }
+        .section--tinted .info-panel {
+            background: var(--white);
+        }
+        .info-panel h2, .info-panel h3 {
+            color: var(--navy-900);
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+        .info-panel p {
+            color: var(--slate-700);
+            font-size: 0.96rem;
+            line-height: 1.65;
+            margin-bottom: 0.85rem;
+        }
+        .info-panel ul {
+            margin: 0 0 0.5rem 1.15rem;
+            display: grid;
+            gap: 0.55rem;
+            color: var(--slate-700);
+            font-size: 0.94rem;
+        }
+        .info-panel a[href^="/"] {
+            color: var(--navy-800);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        /* FAQ Accordion */
+        .faq-list {
+            display: grid;
+            gap: 0.85rem;
+            max-width: 860px;
+        }
+        .faq-item {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .faq-item[open] {
+            border-color: var(--navy-800);
+            box-shadow: var(--shadow-sm);
+        }
+        .faq-item summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 1.1rem 1.25rem;
+            font-weight: 600;
+            font-size: 1.02rem;
+            color: var(--navy-900);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+        .faq-item summary i {
+            color: var(--navy-800);
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+        .faq-item[open] summary i {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            padding: 0 1.25rem 1.15rem;
+            color: var(--slate-700);
+            font-size: 0.96rem;
+            line-height: 1.65;
+            border-top: 1px solid var(--slate-100);
+            padding-top: 0.85rem;
+        }
+
+        @media (max-width: 1024px) {
+            .trust-strip-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .mickleham-intro-grid {
+                grid-template-columns: 1fr;
+            }
+            .process-stepper {
+                grid-template-columns: 1fr;
+            }
+            .process-step {
+                display: grid;
+                grid-template-columns: 42px 1fr;
+                column-gap: 0.9rem;
+                align-items: start;
+            }
+            .step-number {
+                grid-row: span 2;
+                margin-bottom: 0;
+            }
+        }
+        @media (max-width: 768px) {
+            .service-cards-grid,
+            .info-grid,
+            .trust-strip-grid {
+                grid-template-columns: 1fr;
+            }
+            .section--white,
+            .section--tinted {
+                padding: 2.5rem 0;
+            }
+            #enquiry-form.enquiry-box {
+                padding: 1.25rem;
+            }
+        }
+        /* Header & Footer Polish */
+        .main-nav .nav-link {
+            white-space: nowrap;
+        }
+        .footer-brand a {
+            color: #e2e8f0;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .footer-brand a:hover {
+            color: var(--gold-400);
+        }
+        @media (max-width: 1320px) {
+            .main-nav {
+                gap: 0.5rem;
+            }
+            .main-nav .nav-link {
+                font-size: 0.84rem;
+                padding: 0.4rem 0.45rem;
+            }
+            .header-cta {
+                gap: 0.45rem;
+            }
+            .header-cta .btn-sm {
+                padding: 0.42rem 0.7rem;
+                font-size: 0.82rem;
+                white-space: nowrap;
+            }
+        }
+        @media (max-width: 480px) {
+            .header-inner {
+                gap: 0.5rem;
+            }
+            .brand-logo span {
+                font-size: 1.05rem;
+            }
+            .header-cta {
+                gap: 0.4rem;
+            }
+            .header-cta .btn-sm {
+                padding: 0.42rem 0.65rem;
+                font-size: 0.8rem;
+                white-space: nowrap;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -114,29 +674,66 @@
 <main>
     <section class="page-hero">
         <div class="container">
-            <div class="breadcrumb"><a href="/">Home</a> / <span>Mortgage and Finance Broker in Mickleham</span></div>
-            <h1>Mortgage and Finance Broker in Mickleham</h1>
-            <p>Local home loan, refinancing, car, and commercial finance support from our Mickleham VIC 3064 office.</p>
+            <div class="breadcrumb"><a href="/">Home</a> / <span>Mortgage Broker Mickleham</span></div>
+            <h1>Mortgage Broker Mickleham | Auz Finance</h1>
+            <p>Local home loan, refinancing, car, and commercial finance support from our Mickleham VIC 3064 office</p>
+            <div class="hero-cta-group">
+                <a href="#enquiry-form" class="btn btn-gold">Complete Enquiry Form</a>
+                <a href="tel:+61425856164" class="btn btn-hero-call"><i class="fas fa-phone"></i> Call Auz Finance</a>
+            </div>
         </div>
     </section>
-    <section class="section">
+    <section class="trust-strip" aria-label="Key Service Highlights">
         <div class="container">
-        <div class="content-grid">
-            <div class="prose">
-                <h2>Local Finance Support</h2>
-                <p>Based right in Mickleham (11 Stettler Blvd, Mickleham VIC 3064), Auz Finance assists local families, first-home buyers, and trade businesses across the Merrifield and Botanical estates.</p>
-                <h2>Services Available</h2>
-                <ul>
-                    <li><a href="/home-loans/">Home Loans</a>, <a href="/first-home-buyers/">First Home Buyers</a> &amp; <a href="/refinance-home-loans/">Refinancing</a></li>
-                    <li><a href="/car-finance/">Car Finance</a> &amp; <a href="/commercial-vehicle-finance/">Commercial Vehicle Finance</a></li>
-                    <li><a href="/truck-finance/">Truck Finance</a> &amp; <a href="/equipment-finance/">Equipment Finance</a></li>
-                    <li><a href="/business-finance/">Business Finance</a> &amp; <a href="/working-capital-business-expansion/">Working Capital</a></li>
-                </ul>
-                <h2>Estimate Your Numbers</h2>
-                <p>Try our <a href="/calculators/borrowing-power/">Borrowing Power Calculator</a> or <a href="/calculators/home-loan-repayments/">Home Loan Repayment Calculator</a> before we speak.</p>
+            <div class="trust-strip-grid">
+                <div class="trust-card">
+                    <div class="trust-card-icon"><i class="fas fa-landmark"></i></div>
+                    <div>
+                        <h2>40+ Lenders</h2>
+                        <p>Compare home loan, refinancing, vehicle, and commercial options across a wide panel.</p>
+                    </div>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-card-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+                    <div>
+                        <h2>No Broker Fee*</h2>
+                        <p>No broker fee for our service. Lender, government, and third-party fees may still apply.</p>
+                    </div>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-card-icon"><i class="fas fa-comments"></i></div>
+                    <div>
+                        <h2>English, Punjabi &amp; Hindi</h2>
+                        <p>Clear communication and direct broker contact—no call centre.</p>
+                    </div>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-card-icon"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <h2>9am–7pm, 7 Days</h2>
+                        <p>Flexible appointments by arrangement—office, home visit, phone, or video.</p>
+                    </div>
+                </div>
             </div>
-            <div>
-<div class="enquiry-box" id="enquiry-form">
+        </div>
+    </section>
+
+    <section class="section--white">
+        <div class="container">
+            <div class="mickleham-intro-grid">
+                <div class="intro-copy">
+                    <h2>Local Mortgage &amp; Finance Support in Mickleham</h2>
+                    <p>Based at 11 Stettler Blvd, Mickleham Victoria 3064 in the Annadale estate, Auz Finance supports local families, first-home buyers, homeowners, investors, and businesses across Mickleham (including Annadale, Merrifield, Botanical, and Woods). You deal directly with your broker—no call centre.</p>
+                    <p>Meet in person at our Mickleham office, arrange a home visit, or book a phone or video appointment from 9 am to 7 pm, seven days a week by arrangement.</p>
+                    <ul class="intro-highlights">
+                        <li><i class="fas fa-check-circle"></i><span><strong>Access to 40+ lenders:</strong> Compare home loan, refinancing, vehicle, and commercial options across a wide panel.</span></li>
+                        <li><i class="fas fa-check-circle"></i><span><strong>No broker fee for our service:</strong> Lender, government, and third-party fees and charges may still apply.</span></li>
+                        <li><i class="fas fa-check-circle"></i><span><strong>Languages spoken:</strong> English, Punjabi, and Hindi.</span></li>
+                        <li><i class="fas fa-check-circle"></i><span><strong>Flexible appointments:</strong> 9 am to 7 pm, 7 days a week by arrangement.</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="enquiry-box" id="enquiry-form">
     <h3 style="margin-bottom:0.35rem; color:var(--navy-900);">Enquire — Mickleham</h3>
     <p style="font-size:0.9rem; color:var(--slate-600); margin-bottom:1.25rem;">Tell us what you are looking to finance, then share your contact details for a prompt follow-up.</p>
     <form class="auz-enquiry-form" action="https://api.web3forms.com/submit" method="POST">
@@ -228,8 +825,169 @@
         </div>
     </form>
 </div>
-</div>
+                </div>
+            </div>
         </div>
+    </section>
+
+    <section class="section--tinted">
+        <div class="container">
+            <div class="service-cards-grid">
+                <article class="service-card">
+                    <div>
+                        <span class="service-card-badge"><i class="fas fa-home"></i> First-Home Buyers</span>
+                        <h2>First-Home Buyers in Mickleham's New Estates</h2>
+                        <p>Whether you are buying an established home, vacant land, or a house-and-land package in estates such as Annadale, Merrifield, Botanical, or Woods, we help you compare options and prepare your application.</p>
+                        <ul>
+                            <li><strong>Victorian stamp duty exemption &amp; concession:</strong> No stamp duty up to $600,000 for eligible first-home buyers, and a sliding-scale concession from $600,001 to $750,000 (vacant land is assessed on land value, subject to eligibility).</li>
+                            <li><strong>First Home Owner Grant (FHOG):</strong> $10,000 for eligible new homes up to $750,000, subject to current Victorian rules.</li>
+                            <li><strong>Federal schemes:</strong> Options such as the 5% Deposit Scheme (Melbourne property price caps up to $950,000) or Help to Buy shared equity may be available, subject to eligibility and current scheme rules.</li>
+                            <li><strong>Land &amp; build timing:</strong> We help coordinate land registration timing, fixed-price building contracts, lender valuations, and construction progress payments.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="card-actions">
+                            <a href="/first-home-buyers/" class="card-btn card-btn--primary">First Home Buyers</a>
+                            <a href="/home-loans/" class="card-btn card-btn--ghost">Construction Loans &amp; Home Loans</a>
+                            <a href="/articles/" class="card-btn card-btn--ghost">Deposit &amp; Upfront Costs Guide</a>
+                            <a href="/calculators/home-loan-repayments/" class="card-btn card-btn--calc"><i class="fas fa-calculator"></i> Repayment Calculator</a>
+                        </div>
+                        <p class="calc-note">Calculator results are estimates only.</p>
+                    </div>
+                </article>
+
+                <article class="service-card">
+                    <div>
+                        <span class="service-card-badge"><i class="fas fa-sync-alt"></i> Refinancing</span>
+                        <h2>Refinancing Your Home Loan in Mickleham</h2>
+                        <p>We compare options across 40+ lenders for existing mortgages and post-build refinances. A review can cover your interest rate, ongoing fees, offset and redraw features, loan structure, and updated LVR or equity position after completion.</p>
+                        <p><strong>Pre-refinance checklist:</strong></p>
+                        <ul>
+                            <li>Discharge or exit fees from your current lender</li>
+                            <li>Fixed-rate break costs (if applicable)</li>
+                            <li>New lender application, valuation, or settlement fees</li>
+                            <li>Total cost over the loan term, not just the headline rate</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="card-actions">
+                            <a href="/refinance-home-loans/" class="card-btn card-btn--primary">Refinancing</a>
+                            <a href="/articles/" class="card-btn card-btn--ghost">When Refinancing Makes Sense</a>
+                            <a href="/calculators/refinance/" class="card-btn card-btn--calc"><i class="fas fa-calculator"></i> Refinance Calculator</a>
+                        </div>
+                        <p class="calc-note">Calculator results are estimates only.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section--white">
+        <div class="container">
+            <div class="section-header">
+                <h2>Pre-Approval vs. Formal Approval &amp; Additional Finance Services</h2>
+                <p>Clear guidance from initial borrowing assessment through to settlement, plus tailored vehicle and business lending.</p>
+            </div>
+            <div class="info-grid">
+                <div class="info-panel">
+                    <h3>Pre-Approval vs. Formal Approval</h3>
+                    <p><strong>Pre-Approval</strong></p>
+                    <p>Pre-approval provides an initial indication of your borrowing capacity based on your income, expenses, and credit profile before you sign a property purchase contract (see our <a href="/articles/">borrowing power guide</a>).</p>
+                    <p>Pre-approval is generally valid for 90 days. During this period, if the lender changes its interest rates, your borrowing capacity may be reassessed. Pre-approval is also subject to the lender's final assessment and acceptance of the property being offered as security.</p>
+                    <p><strong>Formal (Unconditional) Approval</strong></p>
+                    <p>Formal approval is granted once the lender has assessed the signed property purchase contract, property details, valuation, and all final credit requirements.</p>
+                    <p>Following formal approval, the borrower proceeds to sign the final loan documents with the lender. If the lender changes its interest rates after unconditional approval, this generally does not trigger a reassessment of the borrower's borrowing capacity, provided the approval remains valid and there are no material changes to the application. Only their interest rate changes if they are on a variable interest rate.</p>
+                </div>
+                <div class="info-panel">
+                    <h3>Additional Finance Services</h3>
+                    <p>Alongside home loans and <a href="/home-loans/">Construction Loans</a>, we assist with:</p>
+                    <ul>
+                        <li><a href="/car-finance/">Car Finance</a> for personal or work vehicles (including <a href="/articles/">secured vs. unsecured car loans</a>)</li>
+                        <li><a href="/business-finance/">Business Finance</a>, including <a href="/working-capital-business-expansion/">working capital</a>, <a href="/commercial-vehicle-finance/">commercial vehicles</a>, <a href="/truck-finance/">trucks</a>, and <a href="/equipment-finance/">Equipment Finance</a> (see our <a href="/articles/">chattel mortgage, hire purchase, and business financials guides</a>)</li>
+                        <li><strong>Non-standard income &amp; credit scenarios:</strong> Self-employed, company/trust income, casual or new jobs, alt-doc options, past credit issues, or exploring property equity toward ATO liabilities where lender policy permits (separate tax advice recommended).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section--tinted">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Auz Finance &amp; How Our Process Works</h2>
+                <p>You get direct broker contact, access to 40+ lenders, lender policy comparison, rate negotiation, flexible 7-day 9 am–7 pm appointments by arrangement, and end-to-end support through settlement and future reviews.</p>
+            </div>
+            <ol class="process-stepper">
+                <li class="process-step">
+                    <span class="step-number">1</span>
+                    <h3>Discuss goals and timing</h3>
+                    <p>Clarify what you are buying, building, or refinancing.</p>
+                </li>
+                <li class="process-step">
+                    <span class="step-number">2</span>
+                    <h3>Review income, expenses, and borrowing position</h3>
+                    <p>Assess your documents and realistic borrowing range.</p>
+                </li>
+                <li class="process-step">
+                    <span class="step-number">3</span>
+                    <h3>Compare lenders and explain options</h3>
+                    <p>Walk through rates, fees, features, and lender policies.</p>
+                </li>
+                <li class="process-step">
+                    <span class="step-number">4</span>
+                    <h3>Prepare and submit the application</h3>
+                    <p>Manage paperwork, valuation, and lender follow-ups.</p>
+                </li>
+                <li class="process-step">
+                    <span class="step-number">5</span>
+                    <h3>Support settlement and future reviews</h3>
+                    <p>Coordinate with your conveyancer/solicitor through to settlement and beyond.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section--white">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-panel">
+                    <h2>Local Support in Mickleham (English, Punjabi &amp; Hindi)</h2>
+                    <p>We speak English, Punjabi, and Hindi, and offer direct phone contact, our online enquiry form, and flexible appointments. We rely on genuine Google reviews only.</p>
+                </div>
+                <div class="info-panel">
+                    <h3>Mickleham Local Snapshot</h3>
+                    <p>Located around 43 km from Melbourne CBD and roughly 20 minutes from Tullamarine Airport, with Hume Freeway access, nearby Craigieburn train station and local buses. Local estates include Annadale, Merrifield, Botanical, and Woods, alongside Merrifield City, Botanical Village, local schools, parks and walking tracks, gyms, and Mickleham North &amp; South Community Centres.</p>
+                    <p style="font-size:0.86rem; color:var(--slate-600); margin-bottom:0;"><em>Please verify current school enrolments, business listings, and public transport timetables directly.</em></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section--tinted">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item" open>
+                    <summary>Can I buy a home in Mickleham with less than a 20% deposit? <i class="fas fa-chevron-down"></i></summary>
+                    <div class="faq-answer">
+                        Yes, depending on your eligibility, lender policy, and whether you qualify for a government guarantee scheme (such as the 5% Deposit Scheme) or Lenders Mortgage Insurance (LMI). We can compare options across our lender panel.
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I apply if I recently changed jobs or am self-employed? <i class="fas fa-chevron-down"></i></summary>
+                    <div class="faq-answer">
+                        Yes. Different lenders treat probation periods, casual income, and self-employed or company/trust financials differently. We match your situation to lenders whose policies fit your income profile.
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Do you offer appointments outside standard 9–5 hours? <i class="fas fa-chevron-down"></i></summary>
+                    <div class="faq-answer">
+                        Yes. Appointments are available from 9 am to 7 pm, seven days a week by arrangement—at our Mickleham office, by home visit, or via phone/video.
+                    </div>
+                </details>
+            </div>
         </div>
     </section>
 </main>
@@ -296,7 +1054,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Auz Finance. All rights reserved. General information only; not personal financial or credit advice. Credit assessments are subject to lender criteria.</p>
+            <p>&copy; 2026 AUZ FINANCE PTY LTD ABN 74 678 904 946 (Credit Representative No. 561953) is authorised under Australian Credit Licence No. 411913. Lending is subject to eligibility, lender assessment, credit/property valuation, and lender policy. No broker fee for our service; lender, government, and third-party fees/charges may still apply. General information only—not personal financial, tax, or legal advice.</p>
             <p>Serving Melbourne &amp; Northern Suburbs, VIC</p>
         </div>
     </div>
